@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Data received</title>
+  <style>
+    td { border: 1px solid black; padding: 4px 10px; }
+  </style>
+</head>
+<body>
+  <h1>Data Received</h1>
+  <table id="data"></table>
+  <script>
+    const table = document.getElementById('data');
+    for (const [name, value] of new URLSearchParams(location.search)) {
+      const row = table.insertRow();
+      row.insertCell().textContent = name;
+      row.insertCell().textContent = value;
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Sign up</title></head>
+<body>
+<form id="f" novalidate>
+  <p><label>Name <input id="name"></label> <span id="name-error"></span></p>
+  <p><label>Mobile <input id="mobile"></label> <span id="mobile-error"></span></p>
+  <p><button>Sign up</button></p>
+</form>
+<p id="result" role="status"></p>
+<script>
+const rules = {
+  name: [/^[A-Za-z .]{3,40}$/, 'Enter 3 to 40 letters.'],
+  mobile: [/^[6-9]\d{9}$/, 'Enter 10 digits beginning with 6 to 9.'],
+};
+
+function isValid(id) {
+  const [pattern, message] = rules[id];
+  const correct = pattern.test(document.getElementById(id).value.trim());
+  document.getElementById(id + '-error').textContent = correct ? '' : message;
+  return correct;
+}
+
+document.getElementById('f').addEventListener('submit', (event) => {
+  event.preventDefault();
+  const results = Object.keys(rules).map(isValid);     // tests all fields
+  document.getElementById('result').textContent =
+    results.every(Boolean) ? 'The data are correct.' : '';
+});
+</script>
+</body>
+</html>

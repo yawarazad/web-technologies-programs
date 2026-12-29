@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Event propagation</title>
+</head>
+<body>
+  <div id="outer">
+    <div id="inner">
+      <button type="button" id="button">Click</button>
+    </div>
+  </div>
+
+  <script>
+    const outer = document.querySelector('#outer');
+    const inner = document.querySelector('#inner');
+    const button = document.querySelector('#button');
+
+    outer.addEventListener('click', () => {
+      console.log('outer, capturing');
+    }, true);
+    outer.addEventListener('click', (event) => {
+      console.log('outer, bubbling');
+      console.log(event.target.id, event.currentTarget.id);
+    });
+    inner.addEventListener('click', () => console.log('inner, bubbling'));
+    button.addEventListener('click', () => console.log('button'));
+  </script>
+</body>
+</html>

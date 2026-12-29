@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Multiplication table</title>
+</head>
+<body>
+  <h1>Multiplication Table</h1>
+  <pre id="table"></pre>
+
+  <script>
+    const n = Number(prompt('Enter a number:'));
+    let text = '';
+
+    if (Number.isNaN(n)) {
+      text = 'This is not a number.';
+    } else {
+      for (let i = 1; i <= 10; i++) {
+        text += `${n} × ${i} = ${n * i}\n`;
+      }
+    }
+    document.getElementById('table').textContent = text;
+  </script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Marks calculator</title>
+  <script src="lib/vue.global.prod.js"></script>
+</head>
+<body>
+  <h1>Marks Calculator</h1>
+  <div id="app">
+    <p v-for="(s, i) in subjects" :key="s.id">
+      <label>Subject {{ i + 1 }}:
+        <input type="number" min="0" max="100" v-model.number="s.marks"></label>
+      <button type="button" :disabled="subjects.length === 1" @click="subjects.splice(i, 1)">
+        Remove</button>
+      <strong v-if="wrong(s)"> Enter 0 to 100</strong>
+    </p>
+    <button type="button" @click="add">Add a subject</button>
+    <p v-if="ready">Total: {{ total }} of {{ subjects.length * 100 }},
+      {{ percent.toFixed(1) }} %, grade {{ grade }}</p>
+  </div>
+
+  <script>
+    const { createApp, ref, computed } = Vue;
+
+    createApp({
+      setup() {
+        let last = 1;
+        const subjects = ref([{ id: 1, marks: '' }]);
+        const add = () => subjects.value.push({ id: ++last, marks: '' });
+        const wrong = (s) => typeof s.marks !== 'number' || s.marks < 0 || s.marks > 100;
+        const ready = computed(() => !subjects.value.some(wrong));
+        const total = computed(() => subjects.value.reduce((sum, s) => sum + s.marks, 0));
+        const percent = computed(() => total.value / subjects.value.length);
+        const grade = computed(() => {
+          if (percent.value >= 80) return 'A';
+          if (percent.value >= 60) return 'B';
+          return percent.value >= 40 ? 'C' : 'F';
+        });
+        return { subjects, add, wrong, ready, total, percent, grade };
+      },
+    }).mount('#app');
+  </script>
+</body>
+</html>

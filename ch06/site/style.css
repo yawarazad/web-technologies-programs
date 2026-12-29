@@ -1,0 +1,46 @@
+/* Campus Events: style sheet of the whole site */
+:root {
+  --dark: #1f3a5f;
+  --light: #eef2f7;
+  --line: #8a94a3;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  line-height: 1.5;
+  color: #222;
+}
+
+/* Parts of the page */
+header, footer { padding: 15px 20px; }
+header { background-color: var(--dark); color: white; }
+header h1 { margin: 0; }
+main { max-width: 900px; margin: 0 auto; padding: 0 20px; }
+footer { background-color: var(--light); text-align: center; }
+
+/* Links */
+a { color: var(--dark); }
+a:focus-visible, button:focus-visible { outline: 3px solid orange; }
+nav a { display: inline-block; padding: 5px 12px; color: white; text-decoration: none; }
+nav a:hover { background-color: white; color: var(--dark); }
+
+/* Events */
+article { border: 1px solid var(--line); border-radius: 6px; padding: 0 15px;
+          margin-bottom: 15px; }
+
+/* Tables */
+table { border-collapse: collapse; width: 100%; margin: 20px 0; }
+th, td { border: 1px solid var(--line); padding: 6px 10px; text-align: left; }
+thead { background-color: var(--dark); color: white; }
+tbody th { background-color: var(--light); }
+
+/* Forms */
+fieldset { border: 1px solid var(--line); margin: 20px 0; }
+input, select, textarea, button { font: inherit; padding: 6px; }
+input:not([type="checkbox"]), select, textarea { display: block; width: 100%;
+                                                 max-width: 400px; }
+button { padding: 8px 20px; border: none; border-radius: 4px;
+         background-color: var(--dark); color: white; }

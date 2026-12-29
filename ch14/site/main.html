@@ -1,0 +1,30 @@
+<main>
+  <div id="app" v-cloak>
+    <form @submit.prevent>
+      <label>Title: <input type="search" v-model="word"></label>
+      <label>Category:
+        <select v-model="category">
+          <option value="">All</option>
+          <option v-for="c in categories" :key="c">{{ c }}</option>
+        </select></label>
+      <label><input type="checkbox" v-model="onlyOpen"> Only open events</label>
+    </form>
+
+    <p v-if="state === 'loading'" role="status">Loading the events ...</p>
+    <p v-else-if="state === 'error'" role="alert">The events could not be loaded.
+      <button type="button" @click="load">Try again</button></p>
+    <p v-else role="status">Events found: {{ shown.length }}</p>
+
+    <div class="events">
+      <article v-for="e in shown" :key="e.id">
+        <h2>{{ e.title }}</h2>
+        <p>{{ dateText(e) }}, {{ e.venue }}. {{ seatsText(e) }}</p>
+      </article>
+    </div>
+  </div>
+
+  <section>
+    <h2>Registrations by Category</h2>
+    <div class="chart"><canvas id="chart" role="img"></canvas></div>
+  </section>
+</main>

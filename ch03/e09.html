@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Image map</title>
+</head>
+<body>
+  <h1>Campus Plan</h1>
+  <p>Select a building.</p>
+  <img src="images/campus.png" width="480" height="240" usemap="#campus"
+       alt="Plan of the campus: library, laboratory and ground">
+  <map name="campus">
+    <area shape="rect" coords="20,60,160,200" href="library.html" alt="Library">
+    <area shape="rect" coords="190,60,320,200" href="laboratory.html"
+          alt="Laboratory">
+    <area shape="circle" coords="410,130,60" href="ground.html" alt="Ground">
+  </map>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Navigation bar</title>
+  <style>
+    nav ul { list-style: none; margin: 0; padding: 0; background-color: black; }
+    nav li { display: inline-block; }
+    nav a { display: block; padding: 10px 16px; color: white; text-decoration: none; }
+    nav a:hover { background-color: dimgray; }
+    nav a[aria-current] { background-color: white; color: black; }
+  </style>
+</head>
+<body>
+  <nav>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="courses.html" aria-current="page">Courses</a></li>
+      <li><a href="library.html">Library</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+</body>
+</html>

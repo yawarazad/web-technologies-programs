@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Result</title></head>
+<body>
+<form id="f">
+  <label>Marks, separated by commas <input id="marks"></label> <button>Calculate</button>
+</form>
+<p id="out" role="status"></p>
+<script>
+function result(text) {
+  const marks = text.split(',').map((x) => x.trim() === '' ? NaN : Number(x));
+  if (marks.some((m) => !(m >= 0 && m <= 100))) return 'Enter marks from 0 to 100.';
+  const average = marks.reduce((sum, m) => sum + m, 0) / marks.length;
+  const passed = marks.every((m) => m >= 40);
+  return `Average ${average.toFixed(2)}, ${passed ? 'Pass' : 'Fail'}`;
+}
+document.getElementById('f').addEventListener('submit', (event) => {
+  event.preventDefault();
+  document.getElementById('out').textContent
+    = result(document.getElementById('marks').value);
+});
+</script>
+</body>
+</html>

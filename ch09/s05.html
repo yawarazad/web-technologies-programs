@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Simple interest</title>
+</head>
+<body>
+  <h1>Simple Interest</h1>
+  <p id="interest"></p>
+  <p id="amount"></p>
+
+  <script>
+    const principal = Number(prompt('Principal in rupees:'));
+    const rate = Number(prompt('Rate per cent per year:'));
+    const time = Number(prompt('Time in years:'));
+
+    if (!(principal > 0) || !(rate > 0) || !(time > 0)) {
+      document.getElementById('interest').textContent = 'Enter numbers greater than 0.';
+    } else {
+      const interest = principal * rate * time / 100;
+      const amount = principal + interest;
+      document.getElementById('interest').textContent = 'Interest: Rs. ' + interest.toFixed(2);
+      document.getElementById('amount').textContent = 'Amount: Rs. ' + amount.toFixed(2);
+    }
+  </script>
+</body>
+</html>

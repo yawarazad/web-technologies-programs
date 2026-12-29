@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Results</title>
+  <script src="lib/chart.umd.min.js"></script>
+</head>
+<body>
+  <h1>Results</h1>
+  <label><input type="checkbox" id="percent"> In per cent</label>
+  <div style="width: 440px">
+    <canvas id="chart" role="img" aria-label="Passed and failed: Networks 45 and 15,
+      Databases 54 and 6, Web Technologies 36 and 4"></canvas>
+  </div>
+
+  <script>
+    const results = [
+      { subject: 'Networks', passed: 45, failed: 15 },
+      { subject: 'Databases', passed: 54, failed: 6 },
+      { subject: 'Web Technologies', passed: 36, failed: 4 },
+    ];
+
+    function values(name, percent) {
+      return results.map((r) => (percent
+        ? r[name] / (r.passed + r.failed) * 100 : r[name]));
+    }
+
+    const chart = new Chart(document.querySelector('#chart'), {
+      type: 'bar',
+      data: {
+        labels: results.map((r) => r.subject),
+        datasets: [
+          { label: 'Passed', data: values('passed', false), backgroundColor: '#b8c0cc' },
+          { label: 'Failed', data: values('failed', false), backgroundColor: '#333' },
+        ],
+      },
+      options: { scales: { x: { stacked: true }, y: { stacked: true, beginAtZero: true } } },
+    });
+
+    document.querySelector('#percent').addEventListener('change', (event) => {
+      const percent = event.target.checked;
+      chart.data.datasets[0].data = values('passed', percent);
+      chart.data.datasets[1].data = values('failed', percent);
+      chart.options.scales.y.max = percent ? 100 : undefined;
+      chart.update();
+    });
+  </script>
+</body>
+</html>

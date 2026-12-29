@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Parts of the URL</title>
+</head>
+<body>
+  <h1>Parts of the URL</h1>
+
+  <script>
+    console.log(location.host);
+    console.log(location.pathname);
+    console.log(location.search);
+    console.log(location.hash);
+
+    const query = new URLSearchParams(location.search);
+    console.log(query.get('event'), query.get('lang'), query.get('page'));
+  </script>
+</body>
+</html>

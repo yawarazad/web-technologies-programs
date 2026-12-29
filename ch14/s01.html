@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Questions</title>
+  <style>
+    .question { display: block; width: 100%; padding: 8px; text-align: left; }
+    .answer { display: none; padding: 0 8px; }
+  </style>
+  <script src="lib/jquery.min.js"></script>
+</head>
+<body>
+  <h1>Library: Questions</h1>
+  <button type="button" class="question" aria-expanded="false">When is the library open?</button>
+  <div class="answer"><p>From 9 a.m. to 8 p.m., except on Friday.</p></div>
+  <button type="button" class="question" aria-expanded="false">How many books can I borrow?</button>
+  <div class="answer"><p>Two books for fourteen days.</p></div>
+  <button type="button" class="question" aria-expanded="false">What is the fine?</button>
+  <div class="answer"><p>One rupee for each day.</p></div>
+
+  <script>
+    $.fx.off = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    $('.question').on('click', function () {
+      const $answer = $(this).next();
+      const open = $(this).attr('aria-expanded') === 'true';
+      $('.answer').not($answer).slideUp(200);
+      $('.question').attr('aria-expanded', 'false');
+      $answer.stop().slideToggle(200);
+      $(this).attr('aria-expanded', String(!open));
+    });
+  </script>
+</body>
+</html>

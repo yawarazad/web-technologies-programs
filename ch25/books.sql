@@ -1,0 +1,5 @@
+CREATE TABLE books (
+  id INT PRIMARY KEY AUTO_INCREMENT,
+  title VARCHAR(100) NOT NULL,
+  price DECIMAL(8,2) NOT NULL CHECK (price > 0)
+);

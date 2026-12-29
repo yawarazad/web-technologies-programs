@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Students</title>
+  <style>
+    table { border-collapse: collapse; }
+    th, td { border: 1px solid black; padding: 4px 8px; text-align: left; }
+  </style>
+  <script src="lib/jquery.min.js"></script>
+</head>
+<body>
+  <h1>Students</h1>
+  <p id="message" role="status">Loading ...</p>
+  <table>
+    <thead><tr><th>Roll number</th><th>Name</th><th>Marks</th></tr></thead>
+    <tbody></tbody>
+  </table>
+
+  <script>
+    function loadStudents(url) {
+      let text = '';
+      $.ajax({ url, dataType: 'json', timeout: 5000 })
+        .done((students) => {
+          for (const s of students) {
+            $('<tr>').append(
+              $('<td>').text(s.roll_no),
+              $('<td>').text(s.name),
+              $('<td>').text(s.marks ?? 'absent'),
+            ).appendTo('tbody');
+          }
+        })
+        .fail(() => { text = 'The students could not be loaded.'; })
+        .always(() => $('#message').text(text));
+    }
+    loadStudents('students.json');
+  </script>
+</body>
+</html>

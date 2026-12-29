@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Drag and drop</title>
+  <style>
+    .box { border: 2px dashed black; min-height: 60px; padding: 10px 30px; }
+  </style>
+</head>
+<body>
+  <h1>Choose Your Electives</h1>
+  <ul id="offered" class="box">
+    <li draggable="true" id="ml">Machine Learning</li>
+    <li draggable="true" id="iot">Internet of Things</li>
+  </ul>
+  <h2>Chosen</h2>
+  <ul id="chosen" class="box"></ul>
+
+  <script>
+    const offered = document.querySelector('#offered');
+    const chosen = document.querySelector('#chosen');
+
+    offered.addEventListener('dragstart', (event) => {
+      event.dataTransfer.setData('text/plain', event.target.id);
+    });
+    chosen.addEventListener('dragover', (event) => {
+      event.preventDefault();                      // allow a drop here
+    });
+    chosen.addEventListener('drop', (event) => {
+      event.preventDefault();
+      const id = event.dataTransfer.getData('text/plain');
+      const item = document.getElementById(id);
+      if (item !== null) {
+        chosen.append(item);
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Application</title>
+</head>
+<body>
+  <h1>Application</h1>
+  <p id="title" role="status"></p>
+  <form action="show.html">
+    <fieldset>
+      <legend>Person</legend>
+      <p><label>Name: <input name="name" required></label></p>
+      <p><label>Email: <input type="email" name="email" required></label></p>
+    </fieldset>
+    <fieldset>
+      <legend>Course</legend>
+      <p><label>Reason: <input name="reason" required></label></p>
+    </fieldset>
+    <button type="button" id="back">Back</button>
+    <button id="next">Next</button>
+  </form>
+
+  <script>
+    const form = document.querySelector('form');
+    const steps = [...form.querySelectorAll('fieldset')];
+    let step = 0;
+
+    function show(n) {
+      step = n;
+      steps.forEach((s, i) => { s.hidden = i !== n; s.disabled = i !== n; });
+      document.querySelector('#title').textContent = `Step ${n + 1} of ${steps.length}`;
+      document.querySelector('#back').hidden = n === 0;
+      document.querySelector('#next').textContent = n === steps.length - 1 ? 'Send' : 'Next';
+      sessionStorage.setItem('step', n);
+    }
+
+    function restore() {
+      const data = JSON.parse(sessionStorage.getItem('form') ?? '{}');
+      for (const [name, value] of Object.entries(data)) form.elements[name].value = value;
+    }
+
+    form.addEventListener('input', () => {
+      const data = JSON.parse(sessionStorage.getItem('form') ?? '{}');
+      Object.assign(data, Object.fromEntries(new FormData(form)));
+      sessionStorage.setItem('form', JSON.stringify(data));
+    });
+    document.querySelector('#back').addEventListener('click', () => show(step - 1));
+    form.addEventListener('submit', (event) => {
+      if (step < steps.length - 1) {
+        event.preventDefault();
+        if (form.reportValidity()) show(step + 1);
+        return;
+      }
+      for (const s of steps) s.disabled = false;
+      sessionStorage.removeItem('form');
+      sessionStorage.removeItem('step');
+    });
+
+    restore();
+    show(Number(sessionStorage.getItem('step') ?? 0));
+  </script>
+</body>
+</html>

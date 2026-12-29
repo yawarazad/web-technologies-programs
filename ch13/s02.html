@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Live search</title>
+</head>
+<body>
+  <h1>Library Search</h1>
+  <label for="word">Title:</label>
+  <input type="search" id="word" autocomplete="off">
+  <p id="count" role="status"></p>
+  <ul id="found"></ul>
+
+  <script>
+    const word = document.querySelector('#word');
+    const count = document.querySelector('#count');
+    const found = document.querySelector('#found');
+    let books = null;
+    let timer;
+
+    async function search() {
+      const text = word.value.trim().toLowerCase();
+      try {
+        if (books === null) {
+          const response = await fetch('books.json');
+          if (!response.ok) throw new Error(`Status ${response.status}`);
+          books = await response.json();
+        }
+        if (text !== word.value.trim().toLowerCase()) return;   // the text has changed
+        const titles = text === '' ? []
+          : books.filter((title) => title.toLowerCase().includes(text));
+        found.replaceChildren(...titles.map((title) => {
+          const li = document.createElement('li');
+          li.textContent = title;
+          return li;
+        }));
+        count.textContent = text === '' ? '' : `${titles.length} book(s)`;
+      } catch (error) {
+        console.error(error);
+        count.textContent = 'The search is not available.';
+      }
+    }
+
+    word.addEventListener('input', () => {
+      clearTimeout(timer);
+      timer = setTimeout(search, 300);
+    });
+  </script>
+</body>
+</html>

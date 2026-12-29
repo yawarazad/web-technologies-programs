@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>To-do list</title>
+  <style>
+    .done label { text-decoration: line-through; }
+  </style>
+</head>
+<body>
+  <h1>To-do List</h1>
+  <form id="form">
+    <label for="task">New task:</label>
+    <input id="task">
+    <button>Add</button>
+  </form>
+  <ul id="tasks"></ul>
+  <p>Tasks left: <output id="left">0</output></p>
+
+  <script>
+    const box = document.querySelector('#task');
+    const tasks = document.querySelector('#tasks');
+
+    function countLeft() {
+      document.querySelector('#left').textContent =
+        tasks.querySelectorAll('li:not(.done)').length;
+    }
+
+    document.querySelector('#form').addEventListener('submit', (event) => {
+      event.preventDefault();
+      const text = box.value.trim();
+      if (text === '') return;
+
+      const item = document.createElement('li');
+      const label = document.createElement('label');
+      const check = document.createElement('input');
+      const remove = document.createElement('button');
+      check.type = 'checkbox';
+      remove.type = 'button';
+      remove.textContent = 'Delete';
+      label.append(check, ' ' + text + ' ');
+      item.append(label, remove);
+      tasks.append(item);
+
+      box.value = '';
+      box.focus();
+      countLeft();
+    });
+
+    tasks.addEventListener('change', (event) => {
+      event.target.closest('li').classList.toggle('done', event.target.checked);
+      countLeft();
+    });
+    tasks.addEventListener('click', (event) => {
+      if (event.target.tagName === 'BUTTON') {
+        event.target.closest('li').remove();
+        countLeft();
+      }
+    });
+  </script>
+</body>
+</html>

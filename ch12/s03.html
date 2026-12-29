@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Visits</title>
+  <script src="cookies.js"></script>
+</head>
+<body>
+  <h1>Visits</h1>
+  <p id="count"></p>
+  <button type="button" id="again">Start again</button>
+
+  <script>
+    const visits = Number(getCookie('visits')) + 1;
+    setCookie('visits', visits, 30);
+    document.querySelector('#count').textContent = visits === 1
+      ? 'This is your first visit.'
+      : `You have visited this page ${visits} times.`;
+
+    document.querySelector('#again').addEventListener('click', () => {
+      deleteCookie('visits');
+      location.reload();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>To-do list</title>
+  <style>
+    .done { text-decoration: line-through; }
+  </style>
+  <script src="lib/vue.global.prod.js"></script>
+</head>
+<body>
+  <h1>To-do List</h1>
+  <div id="app">
+    <form @submit.prevent="add">
+      <label>New task: <input v-model="text"></label>
+      <button>Add</button>
+    </form>
+    <ul>
+      <li v-for="t in tasks" :key="t.id">
+        <label :class="{ done: t.done }"><input type="checkbox" v-model="t.done">
+          {{ t.text }}</label>
+        <button type="button" @click="remove(t.id)">Delete</button>
+      </li>
+    </ul>
+    <p>Tasks left: {{ left }}</p>
+  </div>
+
+  <script>
+    const { createApp, ref, computed, watch } = Vue;
+
+    createApp({
+      setup() {
+        const text = ref('');
+        const tasks = ref(JSON.parse(localStorage.getItem('tasks') ?? '[]'));
+        const left = computed(() => tasks.value.filter((t) => !t.done).length);
+
+        function add() {
+          const task = text.value.trim();
+          if (task === '') return;
+          const id = Math.max(0, ...tasks.value.map((t) => t.id)) + 1;
+          tasks.value.push({ id, text: task, done: false });
+          text.value = '';
+        }
+        function remove(id) {
+          tasks.value = tasks.value.filter((t) => t.id !== id);
+        }
+        watch(tasks, () => {
+          localStorage.setItem('tasks', JSON.stringify(tasks.value));
+        }, { deep: true });
+
+        return { text, tasks, left, add, remove };
+      },
+    }).mount('#app');
+  </script>
+</body>
+</html>

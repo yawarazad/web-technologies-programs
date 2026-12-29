@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>New password</title>
+</head>
+<body>
+  <h1>New Password</h1>
+  <form action="password.php" method="post">
+    <p><label>New password:
+      <input type="password" id="first" name="password" minlength="8"
+             autocomplete="new-password" required></label></p>
+    <p><label>Repeat the password:
+      <input type="password" id="second" autocomplete="new-password" required></label></p>
+    <button>Save</button>
+  </form>
+
+  <script>
+    const first = document.querySelector('#first');
+    const second = document.querySelector('#second');
+
+    function compare() {
+      const same = first.value === second.value;
+      second.setCustomValidity(same ? '' : 'The two passwords are different');
+    }
+    first.addEventListener('input', compare);
+    second.addEventListener('input', compare);
+  </script>
+</body>
+</html>

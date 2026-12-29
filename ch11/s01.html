@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Background colour</title>
+</head>
+<body>
+  <h1>Background Colour</h1>
+  <label for="colour">Choose a colour:</label>
+  <select id="colour">
+    <option value="white">White</option>
+    <option value="lightgray">Light grey</option>
+    <option value="lightblue">Light blue</option>
+    <option value="khaki">Khaki</option>
+  </select>
+
+  <script>
+    document.querySelector('#colour').addEventListener('change', (event) => {
+      document.body.style.backgroundColor = event.target.value;
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Position</title>
+  <style>
+    .event { position: relative; border: 1px solid black; padding: 10px; }
+    .label { position: absolute; top: 10px; right: 10px;
+             background-color: black; color: white; padding: 2px 8px; }
+    .area { position: relative; height: 130px; margin-top: 15px; }
+    .square { position: absolute; width: 70px; height: 70px; padding: 5px;
+              border: 1px solid black; }
+    .one   { left: 0;     top: 0;    background-color: white; z-index: 3; }
+    .two   { left: 40px;  top: 20px; background-color: lightgray; z-index: 1; }
+    .three { left: 80px;  top: 40px; background-color: gray; z-index: 2; }
+  </style>
+</head>
+<body>
+  <div class="event">
+    <h1>Web Design Workshop</h1>
+    <span class="label">New</span>
+  </div>
+  <div class="area">
+    <div class="square one">1</div>
+    <div class="square two">2</div>
+    <div class="square three">3</div>
+  </div>
+</body>
+</html>

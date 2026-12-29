@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pseudo-classes and pseudo-elements</title>
+  <style>
+    p::first-letter { font-size: 200%; font-weight: bold; }
+    li:nth-child(even) { background-color: lightgray; }
+    li:hover { text-decoration: underline; }
+    .new::after { content: " (new)"; font-style: italic; }
+  </style>
+</head>
+<body>
+  <h1>New Books</h1>
+  <p>These books have arrived in the library.</p>
+  <ul>
+    <li>Computer Networks</li>
+    <li class="new">Web Technologies</li>
+    <li>Operating Systems</li>
+    <li class="new">Data Structures</li>
+  </ul>
+</body>
+</html>

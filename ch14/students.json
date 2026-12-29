@@ -1,0 +1,5 @@
+[
+  { "roll_no": "CS-101", "name": "Asha Verma", "marks": 78, "hostel": true },
+  { "roll_no": "CS-102", "name": "Imran Khan", "marks": 91, "hostel": false },
+  { "roll_no": "IT-101", "name": "Neha Gupta", "marks": null, "hostel": true }
+]

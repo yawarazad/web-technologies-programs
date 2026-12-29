@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Position</title>
+</head>
+<body>
+  <h1>Position</h1>
+  <p>Your position is shown on this page only. It is not sent or stored.</p>
+  <button type="button" id="find">Show my position</button>
+  <p id="result" role="status"></p>
+
+  <script>
+    const result = document.querySelector('#result');
+
+    function show(position) {
+      const { latitude, longitude, accuracy } = position.coords;
+      result.textContent = `Latitude ${latitude.toFixed(4)}, longitude `
+        + `${longitude.toFixed(4)}, correct to ${Math.round(accuracy)} metres`;
+    }
+
+    function fail(error) {
+      const messages = { 1: 'Permission was refused.', 2: 'The position is not available.',
+        3: 'The search took too long.' };
+      result.textContent = messages[error.code];
+    }
+
+    document.querySelector('#find').addEventListener('click', () => {
+      if (!('geolocation' in navigator)) {
+        result.textContent = 'This browser does not support geolocation.';
+        return;
+      }
+      result.textContent = 'Searching ...';
+      navigator.geolocation.getCurrentPosition(show, fail, { timeout: 10000 });
+    });
+  </script>
+</body>
+</html>

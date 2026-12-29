@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE library [
+  <!ELEMENT library (book+)>
+  <!ELEMENT book (title, author+, price?)>
+  <!ELEMENT title (#PCDATA)>
+  <!ELEMENT author (#PCDATA)>
+  <!ELEMENT price (#PCDATA)>
+  <!ATTLIST book id ID #REQUIRED>
+]>
+<library>
+  <book id="b1">
+    <title>Algorithms &amp; Programs</title>
+    <author>Meera Nair</author>
+    <author>Ravi Kumar</author>
+    <price>450</price>
+  </book>
+  <book id="b2">
+    <title>Web Pages</title>
+    <author>Neha Gupta</author>
+  </book>
+</library>

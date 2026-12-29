@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Show and hide</title>
+</head>
+<body>
+  <h1>Player</h1>
+  <button type="button" id="toggle" aria-expanded="false"
+          aria-controls="details">Show details</button>
+  <div id="details" hidden>
+    <p>Matches: 24</p>
+    <p>Runs: 1015</p>
+  </div>
+
+  <script>
+    const toggle = document.querySelector('#toggle');
+    const details = document.querySelector('#details');
+
+    toggle.addEventListener('click', () => {
+      details.hidden = !details.hidden;
+      toggle.setAttribute('aria-expanded', !details.hidden);
+      toggle.textContent = details.hidden ? 'Show details' : 'Hide details';
+    });
+  </script>
+</body>
+</html>

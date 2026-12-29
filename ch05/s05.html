@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Assignment upload</title>
+</head>
+<body>
+  <h1>Upload an Assignment</h1>
+  <form action="assignment.php" method="post" enctype="multipart/form-data">
+    <p><label>Roll number: <input name="roll" required></label></p>
+    <p><label>Assignment:
+      <select name="number" required>
+        <option value="">Select</option>
+        <option value="1">1. HTML pages</option>
+        <option value="2">2. Forms</option>
+      </select></label></p>
+    <p><label>Report (PDF, at most 2 MB):
+      <input type="file" name="report" accept="application/pdf" required></label></p>
+    <p><label>Images (optional, several allowed):
+      <input type="file" name="images[]" accept="image/*" multiple></label></p>
+    <p><button>Upload</button></p>
+  </form>
+</body>
+</html>

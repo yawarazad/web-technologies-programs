@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Selectors</title>
+  <style>
+    h2 + p { font-style: italic; }
+    .note { border: 1px solid black; padding: 5px; }
+    ul > li { font-weight: bold; }
+    a[href$=".pdf"] { font-weight: bold; }
+    #end { text-align: right; }
+  </style>
+</head>
+<body>
+  <h1>Admissions</h1>
+  <h2>Dates</h2>
+  <p>Forms are given from 1 June.</p>
+  <p class="note">The last date is 30 June.</p>
+  <h2>Documents</h2>
+  <ul>
+    <li>Marks sheet</li>
+    <li>Photograph</li>
+  </ul>
+  <ol>
+    <li>Fill in the <a href="form.pdf">form</a>.</li>
+    <li>Pay the <a href="fee.html">fee</a>.</li>
+  </ol>
+  <p id="end">Principal</p>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calculator</title>
+  <style>
+    #display { display: block; width: 212px; border: 1px solid black;
+               padding: 6px; font: 22px monospace; text-align: right; }
+    #keys { display: grid; grid-template-columns: repeat(4, 50px);
+            gap: 8px; margin-top: 8px; }
+    #keys button { font-size: 20px; padding: 8px; }
+  </style>
+</head>
+<body>
+  <h1>Calculator</h1>
+  <output id="display">0</output>
+  <div id="keys">
+    <button type="button">7</button>
+    <button type="button">8</button>
+    <button type="button">9</button>
+    <button type="button">/</button>
+    <button type="button">4</button>
+    <button type="button">5</button>
+    <button type="button">6</button>
+    <button type="button">*</button>
+    <button type="button">1</button>
+    <button type="button">2</button>
+    <button type="button">3</button>
+    <button type="button">-</button>
+    <button type="button">0</button>
+    <button type="button">.</button>
+    <button type="button">=</button>
+    <button type="button">+</button>
+    <button type="button">C</button>
+  </div>
+
+  <script>
+    const display = document.querySelector('#display');
+    let first = null;          // the first number
+    let operator = null;       // the operator waiting for the second number
+    let typing = false;        // true while a number is being typed
+
+    function calculate(a, op, b) {
+      if (op === '+') return a + b;
+      if (op === '-') return a - b;
+      if (op === '*') return a * b;
+      return b === 0 ? null : a / b;
+    }
+
+    function clearAll(text) {
+      first = null;
+      operator = null;
+      typing = false;
+      display.textContent = text;
+    }
+
+    function pressDigit(key) {
+      const shown = typing ? display.textContent : '';
+      if (key === '.' && shown.includes('.')) return;
+      if (key === '.' && shown === '') display.textContent = '0.';
+      else if (shown === '0' && key !== '.') display.textContent = key;
+      else display.textContent = shown + key;
+      typing = true;
+    }
+
+    function pressOperator(key) {
+      const number = Number(display.textContent);
+      if (Number.isNaN(number)) return;    // an error message is showing
+      if (operator !== null && typing) {
+        const result = calculate(first, operator, number);
+        if (result === null) {
+          clearAll('Cannot divide by 0');
+          return;
+        }
+        first = Number(result.toPrecision(12));
+        display.textContent = first;
+      } else {
+        first = number;
+      }
+      operator = key === '=' ? null : key;
+      typing = false;
+    }
+
+    document.querySelector('#keys').addEventListener('click', (event) => {
+      if (event.target.tagName !== 'BUTTON') return;
+      const key = event.target.textContent;
+      if (key === 'C') clearAll('0');
+      else if ('0123456789.'.includes(key)) pressDigit(key);
+      else pressOperator(key);
+    });
+  </script>
+</body>
+</html>

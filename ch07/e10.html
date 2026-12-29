@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Transition and animation</title>
+  <style>
+    button { background-color: black; color: white; border: none; padding: 10px 20px;
+             transition: background-color 0.3s, transform 0.3s; }
+    button:hover { background-color: gray; transform: scale(1.1); }
+
+    .box { width: 60px; height: 60px; margin-top: 20px; background-color: gray;
+           animation: slide 2s linear 6 alternate; }
+    @keyframes slide {
+      from { transform: translateX(0); }
+      to   { transform: translateX(200px); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .box { animation: none; }
+      button { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <button type="button">Apply</button>
+  <div class="box"></div>
+</body>
+</html>

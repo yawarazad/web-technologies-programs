@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Component</title>
+  <script src="lib/vue.global.prod.js"></script>
+</head>
+<body>
+  <h1>Order of Books</h1>
+  <div id="app">
+    <book-counter v-for="b in books" :key="b.title" :title="b.title" :count="b.count"
+                  @change="(n) => b.count = n"></book-counter>
+    <p>Total: {{ total }}</p>
+  </div>
+
+  <script>
+    const { createApp, ref, computed } = Vue;
+
+    const BookCounter = {
+      props: ['title', 'count'],
+      emits: ['change'],
+      template: `
+        <p>{{ title }}
+          <button type="button" :disabled="count === 0" :aria-label="'Less of ' + title"
+                  @click="$emit('change', count - 1)">-</button>
+          {{ count }}
+          <button type="button" :aria-label="'More of ' + title"
+                  @click="$emit('change', count + 1)">+</button>
+        </p>`,
+    };
+
+    createApp({
+      components: { BookCounter },
+      setup() {
+        const books = ref([
+          { title: 'Web Technologies', count: 0 },
+          { title: 'Programming in C', count: 0 },
+          { title: 'Computer Networks', count: 0 },
+        ]);
+        const total = computed(() => books.value.reduce((sum, b) => sum + b.count, 0));
+        return { books, total };
+      },
+    }).mount('#app');
+  </script>
+</body>
+</html>

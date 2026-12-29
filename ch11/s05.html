@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Image slider</title>
+</head>
+<body>
+  <h1>Our Campus</h1>
+  <img id="photo" src="images/library.svg" alt="Library"
+       width="360" height="200">
+  <p>
+    <button type="button" id="previous">Previous</button>
+    <output id="position">1 of 3</output>
+    <button type="button" id="next">Next</button>
+  </p>
+
+  <script>
+    const slides = [
+      { file: 'images/library.svg', text: 'Library' },
+      { file: 'images/laboratory.svg', text: 'Laboratory' },
+      { file: 'images/ground.svg', text: 'Sports ground' }
+    ];
+    const photo = document.querySelector('#photo');
+    const position = document.querySelector('#position');
+    const previous = document.querySelector('#previous');
+    const next = document.querySelector('#next');
+    let current = 0;
+
+    function move(step) {
+      current = (current + step + slides.length) % slides.length;
+      photo.src = slides[current].file;
+      photo.alt = slides[current].text;
+      position.textContent = (current + 1) + ' of ' + slides.length;
+    }
+
+    previous.addEventListener('click', () => move(-1));
+    next.addEventListener('click', () => move(1));
+  </script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Theme</title>
+  <style>
+    :root { --paper: white; --ink: black; }
+    :root.dark { --paper: #111; --ink: #eee; }
+    body { background-color: var(--paper); color: var(--ink); font-family: Arial, sans-serif; }
+  </style>
+</head>
+<body>
+  <h1>Library</h1>
+  <p>The reading room is open until 8 p.m.</p>
+  <button type="button" id="theme">Dark theme</button>
+
+  <script>
+    const root = document.documentElement;
+    const button = document.querySelector('#theme');
+
+    function setTheme(dark) {
+      root.classList.toggle('dark', dark);
+      button.setAttribute('aria-pressed', dark);
+    }
+
+    const stored = localStorage.getItem('theme');
+    const system = matchMedia('(prefers-color-scheme: dark)').matches;
+    setTheme(stored ? stored === 'dark' : system);
+
+    button.addEventListener('click', () => {
+      const dark = !root.classList.contains('dark');
+      setTheme(dark);
+      localStorage.setItem('theme', dark ? 'dark' : 'light');
+    });
+  </script>
+</body>
+</html>

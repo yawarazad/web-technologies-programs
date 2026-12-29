@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Counter</title>
+  <script src="lib/vue.global.prod.js"></script>
+</head>
+<body>
+  <h1>Counter</h1>
+  <div id="app">
+    <p>Clicks: {{ count }}</p>
+    <button type="button" @click="count++">Click me</button>
+    <button type="button" @click="reset" :disabled="count === 0">Reset</button>
+  </div>
+
+  <script>
+    const { createApp, ref } = Vue;
+
+    createApp({
+      setup() {
+        const count = ref(0);
+        function reset() {
+          count.value = 0;
+        }
+        return { count, reset };
+      },
+    }).mount('#app');
+  </script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Registration</title>
+  <style>
+    label { display: block; margin-top: 10px; }
+    .error { display: block; font-weight: bold; }
+    [aria-invalid="true"] { border: 3px solid black; }
+  </style>
+</head>
+<body>
+  <h1>Registration</h1>
+  <form action="register.php" method="post" novalidate>
+    <label for="name">Name</label><input id="name" name="name" autocomplete="name">
+    <label for="email">Email</label><input id="email" name="email" autocomplete="email">
+    <label for="mobile">Mobile number</label><input id="mobile" name="mobile">
+    <label for="age">Age</label><input id="age" name="age" inputmode="numeric">
+    <label for="password">Password</label>
+    <input type="password" id="password" name="password" autocomplete="new-password">
+    <label for="repeat">Repeat the password</label>
+    <input type="password" id="repeat" name="repeat" autocomplete="new-password">
+    <p><button>Register</button></p>
+  </form>
+
+  <script>
+    const form = document.querySelector('form');
+
+    const rules = {
+      name: (v) => (v.trim() === '' ? 'Enter your name.' : ''),
+      email: (v) => (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? '' : 'Enter an email address.'),
+      mobile: (v) => (/^[6-9]\d{9}$/.test(v) ? '' : 'Enter 10 digits, beginning with 6 to 9.'),
+      age: (v) => (/^\d+$/.test(v) && Number(v) >= 17 && Number(v) <= 30
+        ? '' : 'Enter an age from 17 to 30.'),
+      password: (v) => (v.length >= 8 ? '' : 'Use at least 8 characters.'),
+      repeat: (v) => (v === form.elements.password.value ? '' : 'The passwords are different.'),
+    };
+
+    for (const name of Object.keys(rules)) {
+      const box = document.createElement('span');
+      box.className = 'error';
+      box.id = name + '-error';
+      form.elements[name].after(box);
+      form.elements[name].setAttribute('aria-describedby', box.id);
+    }
+
+    form.addEventListener('submit', (event) => {
+      for (const [name, rule] of Object.entries(rules)) {
+        const control = form.elements[name];
+        const message = rule(control.value);
+        document.getElementById(name + '-error').textContent = message;
+        control.setAttribute('aria-invalid', message !== '');
+      }
+      const first = form.querySelector('[aria-invalid="true"]');
+      if (first) {
+        event.preventDefault();
+        first.focus();
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chart of marks</title>
+  <script src="lib/chart.umd.min.js"></script>
+</head>
+<body>
+  <h1>Average Marks</h1>
+  <div style="width: 440px">
+    <canvas id="marks" role="img"
+            aria-label="Average marks: HTML 78, CSS 71, JavaScript 58, PHP 64"></canvas>
+  </div>
+
+  <script>
+    const chart = new Chart(document.querySelector('#marks'), {
+      type: 'bar',
+      data: {
+        labels: ['HTML', 'CSS', 'JavaScript', 'PHP'],
+        datasets: [{ label: 'Average marks', data: [78, 71, 58, 64],
+          backgroundColor: '#8a94a3', borderColor: 'black', borderWidth: 1 }],
+      },
+      options: { scales: { y: { beginAtZero: true, max: 100 } } },
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My note</title>
+</head>
+<body>
+  <h1>My Note</h1>
+  <label for="note">Note:</label><br>
+  <textarea id="note" rows="3" cols="35"></textarea>
+
+  <script>
+    const note = document.querySelector('#note');
+    note.value = localStorage.getItem('note') ?? '';
+    note.addEventListener('input', () => localStorage.setItem('note', note.value));
+  </script>
+</body>
+</html>

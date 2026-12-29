@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SVG and canvas</title>
+</head>
+<body>
+  <svg width="200" height="120" role="img" aria-label="Rectangle, circle and line">
+    <rect x="20" y="20" width="70" height="60" fill="silver" stroke="black"/>
+    <circle cx="140" cy="50" r="30" fill="none" stroke="black"/>
+    <line x1="10" y1="100" x2="190" y2="100" stroke="black"/>
+  </svg>
+  <canvas id="board" width="200" height="120">Rectangle, circle and line</canvas>
+
+  <script>
+    const pen = document.getElementById('board').getContext('2d');
+    pen.fillStyle = 'silver';
+    pen.fillRect(20, 20, 70, 60);
+    pen.strokeRect(20, 20, 70, 60);
+    pen.beginPath();
+    pen.arc(140, 50, 30, 0, 2 * Math.PI);
+    pen.stroke();
+    pen.beginPath();
+    pen.moveTo(10, 100);
+    pen.lineTo(190, 100);
+    pen.stroke();
+  </script>
+</body>
+</html>

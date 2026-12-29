@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Custom properties</title>
+  <style>
+    :root { --paper: white; --ink: black; }
+    .box { background-color: var(--paper); color: var(--ink);
+           border: 2px solid var(--ink); padding: 10px; margin-bottom: 10px; }
+    .dark { --paper: black; --ink: white; }
+  </style>
+</head>
+<body>
+  <div class="box">Light theme</div>
+  <div class="box dark">Dark theme</div>
+</body>
+</html>

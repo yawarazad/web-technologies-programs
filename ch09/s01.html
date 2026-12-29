@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Largest of three</title>
+</head>
+<body>
+  <h1>Largest of Three</h1>
+  <p id="answer"></p>
+
+  <script>
+    const a = Number(prompt('First number:'));
+    const b = Number(prompt('Second number:'));
+    const c = Number(prompt('Third number:'));
+    let largest = a;
+
+    if (b > largest) largest = b;
+    if (c > largest) largest = c;
+    document.getElementById('answer').textContent = 'The largest is ' + largest;
+  </script>
+</body>
+</html>

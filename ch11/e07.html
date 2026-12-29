@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The event object</title>
+</head>
+<body>
+  <form id="search" action="results.html">
+    <label for="word">Search the library:</label>
+    <input id="word" name="word">
+    <button>Search</button>
+  </form>
+  <p id="message" role="status"></p>
+
+  <script>
+    const form = document.querySelector('#search');
+    const message = document.querySelector('#message');
+
+    form.addEventListener('submit', (event) => {
+      const word = document.querySelector('#word').value.trim();
+      console.log(event.type, event.target.id);
+      if (word === '') {
+        event.preventDefault();
+        message.textContent = 'Type a word to search for.';
+      }
+    });
+  </script>
+</body>
+</html>

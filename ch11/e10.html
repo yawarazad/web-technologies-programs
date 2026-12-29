@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Keyboard and form events</title>
+</head>
+<body>
+  <label for="message">Message (at most 40 characters):</label><br>
+  <textarea id="message" rows="3" cols="40"></textarea>
+  <p><output id="left">40</output> characters left</p>
+  <label for="branch">Branch:</label>
+  <select id="branch">
+    <option>CSE</option>
+    <option>IT</option>
+    <option>ECE</option>
+  </select>
+  <p id="note"></p>
+
+  <script>
+    const box = document.querySelector('#message');
+    const left = document.querySelector('#left');
+    const note = document.querySelector('#note');
+
+    box.addEventListener('input', () => {
+      left.textContent = 40 - box.value.length;
+    });
+    box.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        box.value = '';
+        left.textContent = 40;
+      }
+    });
+    document.querySelector('#branch').addEventListener('change', (event) => {
+      note.textContent = 'You chose ' + event.target.value;
+    });
+  </script>
+</body>
+</html>

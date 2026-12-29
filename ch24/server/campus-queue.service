@@ -1,0 +1,12 @@
+[Unit]
+Description=Queue of the event site
+After=mysql.service
+
+[Service]
+User=www-data
+WorkingDirectory=/var/www/campus
+ExecStart=/usr/bin/php artisan queue:work --tries=3 --max-time=3600
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

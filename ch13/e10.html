@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Marks</title>
+</head>
+<body>
+  <h1>Marks</h1>
+  <p id="message" role="status">Loading ...</p>
+  <ol id="list"></ol>
+
+  <script>
+    const message = document.querySelector('#message');
+
+    async function showMarks(url) {
+      try {
+        const response = await fetch(url);
+        if (!response.ok) throw new Error(`Status ${response.status}`);
+        const students = await response.json();
+
+        const items = students.map((s) => {
+          const li = document.createElement('li');
+          li.textContent = `${s.name}: ${s.marks ?? 'absent'}`;
+          return li;
+        });
+        document.querySelector('#list').replaceChildren(...items);
+        message.textContent = '';
+      } catch (error) {
+        console.error(error);
+        message.textContent = 'The marks could not be loaded.';
+      }
+    }
+    showMarks('students.json');
+  </script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+body { font-family: Arial, sans-serif; margin: 16px; }
+nav a { margin-right: 12px; }
+h1 { font-size: 24px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid black; padding: 4px 10px; text-align: left; }
+.error, .fail { font-weight: bold; }
+.alert { border: 1px solid black; border-left-width: 6px; padding: 0 12px; margin: 12px 0; }
+nav form { display: inline; }

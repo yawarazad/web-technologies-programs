@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tabs</title>
+  <style>
+    [role="tab"] { padding: 8px 16px; border: 1px solid black; background-color: white; }
+    [role="tab"][aria-selected="true"] { background-color: black; color: white; }
+  </style>
+  <script src="lib/jquery.min.js"></script>
+</head>
+<body>
+  <h1>Web Technologies</h1>
+  <div role="tablist" aria-label="Course">
+    <button type="button" role="tab" id="t1" aria-controls="p1" aria-selected="true">Syllabus</button>
+    <button type="button" role="tab" id="t2" aria-controls="p2" aria-selected="false">Books</button>
+    <button type="button" role="tab" id="t3" aria-controls="p3" aria-selected="false">Marks</button>
+  </div>
+  <div role="tabpanel" id="p1" aria-labelledby="t1"><p>HTML, CSS, JavaScript and PHP.</p></div>
+  <div role="tabpanel" id="p2" aria-labelledby="t2"><p>One textbook and the online manuals.</p></div>
+  <div role="tabpanel" id="p3" aria-labelledby="t3"><p>Theory 70, laboratory 30.</p></div>
+
+  <script>
+    const $tabs = $('[role="tab"]');
+
+    function select($tab) {
+      $tabs.attr({ 'aria-selected': 'false', tabindex: -1 });
+      $tab.attr({ 'aria-selected': 'true', tabindex: 0 });
+      $('[role="tabpanel"]').hide();
+      $('#' + $tab.attr('aria-controls')).show();
+    }
+
+    $tabs.on('click', function () { select($(this)); });
+    $tabs.on('keydown', function (event) {
+      const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
+      if (!step) return;
+      const next = ($tabs.index(this) + step + $tabs.length) % $tabs.length;
+      select($tabs.eq(next).trigger('focus'));
+    });
+    select($tabs.first());
+  </script>
+</body>
+</html>

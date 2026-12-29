@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>File upload</title>
+</head>
+<body>
+  <form action="upload.php" method="post" enctype="multipart/form-data">
+    <input type="hidden" name="student" value="7">
+    <p>
+      <label for="photo">Photograph (PNG or JPEG):</label>
+      <input type="file" id="photo" name="photo" accept="image/png, image/jpeg">
+    </p>
+    <p>
+      <button type="submit">Upload</button>
+      <button type="reset">Clear</button>
+    </p>
+  </form>
+</body>
+</html>

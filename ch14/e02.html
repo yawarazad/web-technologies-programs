@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Subjects</title>
+  <style>
+    .done { text-decoration: line-through; }
+  </style>
+  <script src="lib/jquery.min.js"></script>
+</head>
+<body>
+  <h1>Subjects</h1>
+  <label for="subject">Subject:</label>
+  <input id="subject">
+  <button type="button" id="add">Add</button>
+  <ul id="list"><li>Databases</li></ul>
+  <p>Subjects: <span id="count">1</span></p>
+
+  <script>
+    $(function () {
+      const $list = $('#list');
+
+      $('#add').on('click', function () {
+        const text = $('#subject').val().trim();
+        if (text === '') return;
+        $('<li>').text(text).appendTo($list);
+        $('#subject').val('').trigger('focus');
+        $('#count').text($list.children().length);
+      });
+
+      $list.on('click', 'li', function () {
+        $(this).toggleClass('done');
+      });
+    });
+  </script>
+</body>
+</html>

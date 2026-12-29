@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Backgrounds</title>
+  <style>
+    div { height: 70px; padding: 10px; margin-bottom: 10px; border: 1px solid black; }
+    .plain { background-color: lightgray; }
+    .shade { background-image: linear-gradient(to right, white, gray); }
+    .photo { background: white url("images/campus.png") no-repeat right center;
+             background-size: contain; }
+  </style>
+</head>
+<body>
+  <div class="plain">Colour</div>
+  <div class="shade">Gradient</div>
+  <div class="photo">Image</div>
+</body>
+</html>

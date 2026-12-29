@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Log in</title>
+</head>
+<body>
+  <h1>Log In</h1>
+  <form action="login.php" method="post">
+    <p>
+      <label for="user">User name:</label>
+      <input id="user" name="user" autocomplete="username" required autofocus>
+    </p>
+    <p>
+      <label for="pw">Password:</label>
+      <input type="password" id="pw" name="pw" autocomplete="current-password" required>
+    </p>
+    <p><label><input type="checkbox" name="remember" value="yes"> Remember me</label></p>
+    <p><button>Log in</button> <a href="forgot.html">Forgot password?</a></p>
+  </form>
+</body>
+</html>

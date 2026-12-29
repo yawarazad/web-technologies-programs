@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Students</title>
+  <script src="lib/vue.global.prod.js"></script>
+</head>
+<body>
+  <h1>Students</h1>
+  <div id="app">
+    <label>Name: <input v-model="word"></label>
+    <p v-if="found.length === 0">No student was found.</p>
+    <p v-else>Found: {{ found.length }}</p>
+    <ul>
+      <li v-for="s in found" :key="s.id">{{ s.name }}: {{ s.marks }}</li>
+    </ul>
+  </div>
+
+  <script>
+    const { createApp, ref, computed } = Vue;
+
+    createApp({
+      setup() {
+        const word = ref('');
+        const students = ref([
+          { id: 1, name: 'Asha Verma', marks: 78 },
+          { id: 2, name: 'Imran Khan', marks: 91 },
+          { id: 3, name: 'Anita Rao', marks: 66 },
+        ]);
+        const found = computed(() => {
+          const text = word.value.trim().toLowerCase();
+          return students.value.filter((s) => s.name.toLowerCase().includes(text));
+        });
+        return { word, found };
+      },
+    }).mount('#app');
+  </script>
+</body>
+</html>

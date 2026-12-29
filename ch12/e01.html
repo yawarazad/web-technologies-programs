@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Room booking</title>
+</head>
+<body>
+  <h1>Room Booking</h1>
+  <form id="booking" action="show.html">
+    <p><label>First day: <input type="date" name="first" required></label></p>
+    <p><label>Last day: <input type="date" name="last" required></label></p>
+    <p id="message" role="alert"></p>
+    <button>Book</button>
+  </form>
+
+  <script>
+    const form = document.querySelector('#booking');
+    const message = document.querySelector('#message');
+
+    form.addEventListener('submit', (event) => {
+      const { first, last } = form.elements;
+      const days = (last.valueAsNumber - first.valueAsNumber) / 86400000 + 1;
+      let text = '';
+
+      if (last.value < first.value) text = 'The last day is before the first.';
+      else if (days > 14) text = `A room can be booked for 14 days, not for ${days}.`;
+
+      message.textContent = text;
+      if (text) event.preventDefault();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Creating and removing nodes</title>
+</head>
+<body>
+  <h1>Subjects</h1>
+  <ol id="list">
+    <li>Networks</li>
+    <li>Databases</li>
+  </ol>
+
+  <script>
+    const list = document.querySelector('#list');
+
+    function makeItem(text) {
+      const item = document.createElement('li');
+      item.textContent = text;
+      return item;
+    }
+
+    list.append(makeItem('Compilers'));            // at the end
+    list.prepend(makeItem('Algorithms'));          // at the start
+    list.children[1].before(makeItem('Mathematics'));
+    list.lastElementChild.remove();                // removes Compilers
+    list.children[2].replaceWith(makeItem('Computer Networks'));
+
+    for (const item of list.children) {
+      console.log(item.textContent);
+    }
+  </script>
+</body>
+</html>

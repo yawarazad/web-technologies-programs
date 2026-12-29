@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Marks table</title>
+  <style>
+    table { border-collapse: collapse; margin-top: 12px; }
+    th, td { border: 1px solid black; padding: 4px 10px; }
+  </style>
+</head>
+<body>
+  <h1>Marks</h1>
+  <form id="form">
+    <label>Name: <input id="name" required></label>
+    <label>Marks:
+      <input id="marks" type="number" min="0" max="100" required></label>
+    <button>Add row</button>
+  </form>
+  <table>
+    <thead><tr><th>Name</th><th>Marks</th><th>Action</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <p id="average">No marks entered</p>
+
+  <script>
+    const form = document.querySelector('#form');
+    const rows = document.querySelector('#rows');
+
+    function showAverage() {
+      let sum = 0;
+      for (const row of rows.rows) {
+        sum += Number(row.cells[1].textContent);
+      }
+      document.querySelector('#average').textContent = rows.rows.length === 0
+        ? 'No marks entered'
+        : 'Average: ' + (sum / rows.rows.length).toFixed(2);
+    }
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const row = rows.insertRow();
+      row.insertCell().textContent = document.querySelector('#name').value;
+      row.insertCell().textContent = document.querySelector('#marks').value;
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = 'Delete';
+      row.insertCell().append(button);
+      form.reset();
+      showAverage();
+    });
+
+    rows.addEventListener('click', (event) => {
+      if (event.target.tagName === 'BUTTON') {
+        event.target.closest('tr').remove();
+        showAverage();
+      }
+    });
+  </script>
+</body>
+</html>

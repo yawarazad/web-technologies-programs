@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>List, links and form</title>
+  <style>
+    body { font-family: Arial, sans-serif; }
+    ul { list-style-type: square; }
+    ul ol { list-style-type: upper-roman; }
+    a { color: black; }
+    a:hover { background-color: lightgray; }
+    label { display: block; margin-top: 10px; }
+    input, button { font: inherit; padding: 6px; }
+    input { width: 250px; border: 1px solid gray; border-radius: 4px; }
+    input:focus-visible { outline: 3px solid black; }
+    button { margin-top: 10px; background-color: black; color: white; border: none; }
+    button:hover { background-color: dimgray; }
+  </style>
+</head>
+<body>
+  <ul>
+    <li>Courses
+      <ol><li>B.Tech.</li><li>BCA</li></ol>
+    </li>
+    <li>Library</li>
+  </ul>
+  <p>Read the <a href="rules.html">rules</a> before you apply.</p>
+  <form action="show.html">
+    <label for="name">Name</label>
+    <input id="name" name="name">
+    <label for="email">Email</label>
+    <input type="email" id="email" name="email"><br>
+    <button>Apply</button>
+  </form>
+</body>
+</html>

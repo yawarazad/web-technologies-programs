@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grid</title>
+  <style>
+    .grid { display: grid; grid-template-columns: 200px 1fr 3fr; gap: 10px;
+            width: 620px; }
+    .grid div { background-color: lightgray; border: 1px solid black;
+                box-sizing: border-box; padding: 10px; }
+    .wide { grid-column: 1 / 4; }
+  </style>
+</head>
+<body>
+  <div class="grid">
+    <div class="wide">A</div>
+    <div>B</div>
+    <div>C</div>
+    <div>D</div>
+  </div>
+</body>
+</html>

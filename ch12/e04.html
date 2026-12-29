@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Message beside the control</title>
+  <style>
+    .error { display: block; font-weight: bold; }
+    .error:not(:empty)::before { content: "⚠ "; }
+    [aria-invalid="true"] { border: 3px solid black; }
+  </style>
+</head>
+<body>
+  <h1>Address</h1>
+  <form action="show.html" novalidate>
+    <label for="pin">PIN code:</label>
+    <input id="pin" name="pin" inputmode="numeric" required pattern="[1-9][0-9]{5}"
+           aria-describedby="pin-error">
+    <span class="error" id="pin-error"></span>
+    <p><button>Save</button></p>
+  </form>
+
+  <script>
+    const form = document.querySelector('form');
+    const pin = document.querySelector('#pin');
+    const error = document.querySelector('#pin-error');
+
+    function check() {
+      const valid = pin.validity.valid;
+      pin.setAttribute('aria-invalid', !valid);
+      error.textContent = valid ? '' : 'Enter 6 digits; the first digit is not 0.';
+      return valid;
+    }
+
+    pin.addEventListener('change', check);
+    form.addEventListener('submit', (event) => {
+      if (!check()) {
+        event.preventDefault();
+        pin.focus();
+      }
+    });
+  </script>
+</body>
+</html>

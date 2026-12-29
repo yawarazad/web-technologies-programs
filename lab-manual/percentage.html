@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Percentage</title></head>
+<body>
+<form id="f">
+  <label>Marks <input id="marks"></label>
+  <label>Maximum <input id="maximum"></label>
+  <button>Calculate</button>
+</form>
+<p id="out" role="status"></p>
+<script>
+function percentage(marks, maximum) {
+  const m = Number(marks), max = Number(maximum);
+  if (marks.trim() === '' || !(max > 0) || !(m >= 0 && m <= max)) return null;
+  return m / max * 100;
+}
+document.getElementById('f').addEventListener('submit', (event) => {
+  event.preventDefault();
+  const result = percentage(document.getElementById('marks').value,
+    document.getElementById('maximum').value);
+  document.getElementById('out').textContent
+    = result === null ? 'Wrong input' : result.toFixed(1) + '%';
+});
+</script>
+</body>
+</html>

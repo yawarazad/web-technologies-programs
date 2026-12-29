@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Named areas</title>
+  <style>
+    body { display: grid; gap: 10px; margin: 10px;
+           grid-template-columns: 120px 1fr 120px;
+           grid-template-areas: "header header header"
+                                "nav    main   aside"
+                                "footer footer footer"; }
+    header { grid-area: header; }
+    nav    { grid-area: nav; }
+    main   { grid-area: main; min-height: 120px; }
+    aside  { grid-area: aside; }
+    footer { grid-area: footer; }
+    header, nav, main, aside, footer { border: 1px solid black; padding: 10px; }
+    header, footer { background-color: lightgray; }
+  </style>
+</head>
+<body>
+  <header>Header</header>
+  <nav>Navigation</nav>
+  <main>Main content</main>
+  <aside>Notes</aside>
+  <footer>Footer</footer>
+</body>
+</html>

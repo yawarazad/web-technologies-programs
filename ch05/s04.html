@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Examination form</title>
+</head>
+<body>
+  <h1>Examination Form</h1>
+  <form action="exam.php" method="post" enctype="multipart/form-data">
+    <input type="hidden" name="session" value="2027-summer">
+    <fieldset>
+      <legend>Candidate</legend>
+      <p><label>Name: <input name="name" required></label></p>
+      <p><label>Roll number: <input name="roll" required></label></p>
+      <p><label>Date of birth: <input type="date" name="dob" required></label></p>
+      <p><label>Mobile: <input type="tel" name="mobile" pattern="[6-9][0-9]{9}"
+        title="Ten digits, beginning with 6, 7, 8 or 9" required></label></p>
+    </fieldset>
+    <fieldset>
+      <legend>Examination</legend>
+      <p>Type:
+        <label><input type="radio" name="kind" value="regular" checked> Regular</label>
+        <label><input type="radio" name="kind" value="backlog"> Backlog</label></p>
+      <p><label>Semester:
+        <input type="number" name="semester" min="1" max="8" required></label></p>
+      <p><label>Centre:
+        <select name="centre">
+          <option>Srinagar</option>
+          <option>Jammu</option>
+        </select></label></p>
+      <p><label for="subjects">Subjects:</label><br>
+        <select id="subjects" name="subject[]" multiple size="4" required>
+          <option value="CS-501">Computer Networks</option>
+          <option value="CS-502">Database Systems</option>
+          <option value="CS-503">Web Technologies</option>
+          <option value="CS-504">Operating Systems</option>
+        </select></p>
+    </fieldset>
+    <fieldset>
+      <legend>Documents</legend>
+      <p><label>Photograph: <input type="file" name="photo" accept="image/*" required></label></p>
+      <p><label><input type="checkbox" name="declared" value="yes" required>
+        The information given is true</label></p>
+    </fieldset>
+    <p><button>Submit</button> <button type="reset">Clear</button></p>
+  </form>
+</body>
+</html>

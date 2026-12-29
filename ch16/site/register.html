@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Register - Campus Events</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="register.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>Register for an Event</h1>
+    <nav><a href="index.php">Home</a> <a href="register.html">Register</a></nav>
+  </header>
+  <main>
+    <form action="show.html" method="get">
+      <fieldset>
+        <legend>Student</legend>
+        <p><label for="name">Name:</label>
+          <input id="name" name="name" maxlength="80" autocomplete="name" required></p>
+        <p><label for="roll">Roll number:</label>
+          <input id="roll" name="roll_no" required pattern="[A-Z]{2}-[0-9]{3}"
+                 title="Two capital letters, a hyphen and three digits"></p>
+        <p><label for="email">Email:</label>
+          <input type="email" id="email" name="email" maxlength="120"
+                 autocomplete="email" required></p>
+        <p><label for="mobile">Mobile (optional):</label>
+          <input type="tel" id="mobile" name="mobile" pattern="[6-9][0-9]{9}"
+                 title="Ten digits, beginning with 6, 7, 8 or 9"></p>
+      </fieldset>
+      <fieldset>
+        <legend>Event</legend>
+        <p><label for="event">Event:</label>
+          <select id="event" name="event_id" required>
+            <option value="">Select an event</option>
+            <option value="1">Web Design Workshop, 10 February</option>
+            <option value="3" disabled>Chess Tournament, 15 February (full)</option>
+            <option value="2">Annual Day, 5 March</option>
+          </select></p>
+        <p><label for="remark">Remark (optional):</label><br>
+          <textarea id="remark" name="remark" rows="2" cols="35" maxlength="200"></textarea></p>
+      </fieldset>
+      <p><label><input type="checkbox" id="rules" name="rules" value="yes" required>
+        I have read the <a href="index.php#rules">rules</a></label></p>
+      <p><button>Register</button></p>
+    </form>
+  </main>
+</body>
+</html>

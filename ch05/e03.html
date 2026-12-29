@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Choices</title>
+</head>
+<body>
+  <form action="show.html">
+    <p>Mode of study:
+      <label><input type="radio" name="mode" value="regular" checked> Regular</label>
+      <label><input type="radio" name="mode" value="distance"> Distance</label>
+    </p>
+    <p>Languages known:
+      <label><input type="checkbox" name="language" value="en"> English</label>
+      <label><input type="checkbox" name="language" value="hi" checked> Hindi</label>
+      <label><input type="checkbox" name="language" value="ur" checked> Urdu</label>
+    </p>
+    <p>
+      <label for="branch">Branch:</label>
+      <select id="branch" name="branch">
+        <optgroup label="Computing">
+          <option value="cse">Computer Science</option>
+          <option value="it" selected>Information Technology</option>
+        </optgroup>
+        <optgroup label="Others">
+          <option value="ce">Civil</option>
+          <option value="me">Mechanical</option>
+        </optgroup>
+      </select>
+    </p>
+    <p>
+      <label for="state">State:</label>
+      <input id="state" name="state" list="states">
+      <datalist id="states">
+        <option value="Karnataka">
+        <option value="Kerala">
+        <option value="Punjab">
+      </datalist>
+    </p>
+    <p><button>Send</button></p>
+  </form>
+</body>
+</html>

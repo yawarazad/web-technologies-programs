@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Display</title>
+  <style>
+    div, span { border: 1px solid black; background-color: lightgray; }
+    .inline { width: 120px; }
+    .inline-block { display: inline-block; width: 120px; padding: 5px; }
+    .block { width: auto; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <p>Text <span class="inline">inline</span> <span class="inline">inline</span> text</p>
+  <p>Text <span class="inline-block">inline-block</span>
+    <span class="inline-block">inline-block</span> text</p>
+  <div class="block">block</div>
+  <div class="hidden">none</div>
+  <div class="block">block</div>
+</body>
+</html>

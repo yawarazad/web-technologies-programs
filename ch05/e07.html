@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Validation</title>
+</head>
+<body>
+  <form action="show.html">
+    <p><label>Roll number:
+      <input name="roll" required pattern="[A-Z]{2}-[0-9]{3}"
+             title="Two capital letters, a hyphen and three digits"></label></p>
+    <p><label>Email: <input type="email" name="email" required></label></p>
+    <p><label>Mobile (optional):
+      <input type="tel" name="mobile" pattern="[6-9][0-9]{9}"
+             title="Ten digits, beginning with 6, 7, 8 or 9"></label></p>
+    <p><label>PIN code:
+      <input name="pin" required pattern="[1-9][0-9]{5}" inputmode="numeric"
+             title="Six digits"></label></p>
+    <p><label>Semester:
+      <input type="number" name="semester" min="1" max="8" required></label></p>
+    <p><label><input type="checkbox" name="agree" value="yes" required>
+      I accept the rules</label></p>
+    <p><button>Register</button></p>
+  </form>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Changing a page</title>
+  <style>
+    .closed { border: 2px solid black; padding: 8px; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1>Library</h1>
+  <p id="status">Open</p>
+  <p><a id="link" href="timings.html">Timings</a></p>
+  <button type="button" id="change">Close the library</button>
+
+  <script>
+    const statusLine = document.querySelector('#status');
+    const link = document.querySelector('#link');
+
+    document.querySelector('#change').addEventListener('click', () => {
+      statusLine.textContent = 'Closed for the day';
+      statusLine.classList.add('closed');
+      link.setAttribute('href', 'holidays.html');
+      link.textContent = 'List of holidays';
+      document.querySelector('h1').style.textDecoration = 'underline';
+    });
+  </script>
+</body>
+</html>

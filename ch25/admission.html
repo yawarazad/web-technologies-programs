@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admission</title>
+<style>
+  body { font-family: sans-serif; margin: 0; }
+  header { background: #223; color: white; padding: 8px 16px; }
+  main { display: grid; grid-template-columns: 1fr 2fr; gap: 16px; padding: 16px; }
+  form { border: 1px solid #667; padding: 12px; }
+  label { display: block; margin-bottom: 8px; }
+  @media (max-width: 600px) { main { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header><h1>Admission 2027</h1></header>
+<main>
+  <section>
+    <h2>Courses</h2>
+    <ul><li>BCA</li><li>BSc IT</li></ul>
+  </section>
+  <form action="save.php" method="post">
+    <label>Name <input name="name" required maxlength="60"></label>
+    <label>Email <input type="email" name="email" required></label>
+    <label>Course
+      <select name="course"><option>BCA</option><option>BSc IT</option></select>
+    </label>
+    <button>Send</button>
+  </form>
+</main>
+</body>
+</html>

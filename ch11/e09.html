@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Event delegation</title>
+</head>
+<body>
+  <h1>Books Issued</h1>
+  <ul id="books">
+    <li>Data Structures <button type="button">Return</button></li>
+    <li>Operating Systems <button type="button">Return</button></li>
+  </ul>
+  <button type="button" id="issue">Issue another book</button>
+
+  <script>
+    const books = document.querySelector('#books');
+
+    books.addEventListener('click', (event) => {
+      const button = event.target.closest('button');
+      if (button !== null) {
+        button.closest('li').remove();
+      }
+    });
+
+    document.querySelector('#issue').addEventListener('click', () => {
+      const item = document.createElement('li');
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = 'Return';
+      item.append('Computer Networks ', button);
+      books.append(item);
+    });
+  </script>
+</body>
+</html>

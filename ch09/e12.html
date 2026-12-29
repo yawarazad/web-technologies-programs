@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Voter check</title>
+</head>
+<body>
+  <h1>Voter Check</h1>
+  <p id="answer"></p>
+
+  <script>
+    const name = prompt('Your name:');
+    const age = Number(prompt('Your age:'));
+    let message;
+
+    if (!name || !(age > 0)) {
+      message = 'Enter a name and an age.';
+    } else if (age >= 18) {
+      message = name + ', you can vote.';
+    } else {
+      message = name + ', you can vote after ' + (18 - age) + ' year(s).';
+    }
+    document.getElementById('answer').textContent = message;
+  </script>
+</body>
+</html>

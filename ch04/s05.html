@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bar chart</title>
+  <style>
+    table, th, td { border: 1px solid black; border-collapse: collapse; }
+    th, td { padding: 2px 8px; }
+  </style>
+</head>
+<body>
+  <h1>Registrations</h1>
+  <canvas id="chart" width="400" height="220">The table below has the same data.</canvas>
+  <table>
+    <tr><th scope="col">Workshop</th><th scope="col">Chess</th>
+      <th scope="col">Lecture</th><th scope="col">Annual Day</th></tr>
+    <tr><td>38</td><td>24</td><td>60</td><td>85</td></tr>
+  </table>
+
+  <script>
+    const names = ['Workshop', 'Chess', 'Lecture', 'Annual Day'];
+    const values = [38, 24, 60, 85];
+    const pen = document.getElementById('chart').getContext('2d');
+    pen.font = '14px sans-serif';
+    pen.textAlign = 'center';
+    for (let i = 0; i < values.length; i++) {
+      const x = 20 + i * 95;
+      const height = values[i] * 2;
+      pen.fillStyle = 'gray';
+      pen.fillRect(x, 190 - height, 60, height);
+      pen.fillStyle = 'black';
+      pen.fillText(values[i], x + 30, 185 - height);
+      pen.fillText(names[i], x + 30, 208);
+    }
+  </script>
+</body>
+</html>

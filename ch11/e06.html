@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Click counter</title>
+</head>
+<body>
+  <h1>Click Counter</h1>
+  <p>Clicks: <output id="count">0</output></p>
+  <button type="button" id="add">Click me</button>
+  <button type="button" id="stop">Stop counting</button>
+
+  <script>
+    const output = document.querySelector('#count');
+    const addButton = document.querySelector('#add');
+    let count = 0;
+
+    function countClick() {
+      count++;
+      output.textContent = count;
+    }
+
+    addButton.addEventListener('click', countClick);
+    document.querySelector('#stop').addEventListener('click', () => {
+      addButton.removeEventListener('click', countClick);
+    });
+  </script>
+</body>
+</html>

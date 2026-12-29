@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Password strength</title>
+</head>
+<body>
+  <h1>Password Strength</h1>
+  <label for="pw">New password:</label>
+  <input type="password" id="pw" autocomplete="new-password" aria-describedby="words">
+  <p><meter id="bar" min="0" max="5" value="0" aria-label="Strength"></meter>
+    <span id="words" role="status"></span></p>
+
+  <script>
+    const COMMON = ['password', '12345678', '123456789', 'qwerty123', 'india123'];
+
+    function strength(password) {
+      if (password.length < 8 || COMMON.includes(password.toLowerCase())) return 1;
+      return 1 + [
+        password.length >= 12,
+        password.length >= 16,
+        /[a-z]/.test(password) && /[A-Z]/.test(password),
+        /\d/.test(password) || /[^A-Za-z0-9]/.test(password),
+      ].filter(Boolean).length;
+    }
+
+    document.querySelector('#pw').addEventListener('input', (event) => {
+      const points = event.target.value === '' ? 0 : strength(event.target.value);
+      document.querySelector('#bar').value = points;
+      document.querySelector('#words').textContent =
+        ['', 'Weak', 'Weak', 'Medium', 'Good', 'Strong'][points];
+    });
+  </script>
+</body>
+</html>

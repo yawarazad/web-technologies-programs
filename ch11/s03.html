@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Digital clock</title>
+  <style>
+    #clock { font: bold 48px monospace; }
+  </style>
+</head>
+<body>
+  <h1>Digital Clock</h1>
+  <p id="clock"></p>
+
+  <script>
+    const clock = document.querySelector('#clock');
+
+    function twoDigits(n) {
+      return String(n).padStart(2, '0');
+    }
+
+    function showTime() {
+      const now = new Date();
+      clock.textContent = twoDigits(now.getHours()) + ':'
+        + twoDigits(now.getMinutes()) + ':' + twoDigits(now.getSeconds());
+    }
+
+    showTime();
+    setInterval(showTime, 1000);
+  </script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Events with Bootstrap</title>
+  <link rel="stylesheet" href="bootstrap/bootstrap.min.css">
+  <script src="bootstrap/bootstrap.bundle.min.js" defer></script>
+</head>
+<body>
+  <nav class="navbar navbar-expand-md bg-dark px-3" data-bs-theme="dark">
+    <a class="navbar-brand" href="index.html">Campus Events</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+            data-bs-target="#links" aria-controls="links" aria-expanded="false"
+            aria-label="Menu"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="links">
+      <div class="navbar-nav">
+        <a class="nav-link" href="index.html">Home</a>
+        <a class="nav-link" href="schedule.html">Schedule</a>
+        <a class="nav-link" href="register.html">Register</a>
+      </div>
+    </div>
+  </nav>
+  <main class="container my-3">
+    <h1>Coming Events</h1>
+    <p class="alert alert-warning">Registration for the Coding Contest is closed.</p>
+    <div class="table-responsive">
+      <table class="table table-striped table-hover">
+        <thead class="table-dark">
+          <tr><th scope="col">Event</th><th scope="col">Date</th><th scope="col">Place</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Web Design Workshop</td><td>10 February</td><td>Lab 2</td></tr>
+          <tr><td>Chess Tournament</td><td>15 February</td><td>Common Room</td></tr>
+          <tr><td>Guest Lecture</td><td>20 February</td><td>Seminar Hall</td></tr>
+          <tr><td>Annual Day</td><td>5 March</td><td>Main Ground</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+</body>
+</html>

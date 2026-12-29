@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DOM tree</title>
+</head>
+<body>
+  <h1>Library</h1>
+  <p>Open <em>all</em> days</p>
+
+  <script>
+    function show(node, depth) {
+      const indent = '  '.repeat(depth);
+      if (node.nodeType === Node.ELEMENT_NODE) {
+        console.log(indent + node.nodeName);
+      } else if (node.nodeType === Node.TEXT_NODE && node.data.trim() !== '') {
+        console.log(indent + '"' + node.data + '"');
+      }
+      for (const child of node.childNodes) {
+        show(child, depth + 1);
+      }
+    }
+    show(document.querySelector('h1'), 0);
+    show(document.querySelector('p'), 0);
+    console.log(document.body.childNodes[0].nodeName);
+  </script>
+</body>
+</html>

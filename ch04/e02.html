@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Column span and row span</title>
+  <style>
+    table, th, td { border: 1px solid black; border-collapse: collapse; }
+    th, td { padding: 4px 10px; }
+  </style>
+</head>
+<body>
+  <table>
+    <caption>Marks in Web Technologies</caption>
+    <tr>
+      <th rowspan="2">Name</th>
+      <th colspan="2">Marks</th>
+    </tr>
+    <tr>
+      <th>Theory</th>
+      <th>Practical</th>
+    </tr>
+    <tr>
+      <td>Asha</td>
+      <td>72</td>
+      <td>24</td>
+    </tr>
+    <tr>
+      <td>Ravi</td>
+      <td colspan="2">Absent</td>
+    </tr>
+  </table>
+</body>
+</html>

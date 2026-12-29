@@ -1,0 +1,4 @@
+/* Error messages, Chapter 12 */
+.error { display: block; font-weight: bold; }
+.error:not(:empty)::before { content: "⚠ "; }
+[aria-invalid="true"] { border: 3px solid #222; }

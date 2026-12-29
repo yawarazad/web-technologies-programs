@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Books</title>
+  <style>
+    table { border-collapse: collapse; }
+    th, td { border: 1px solid black; padding: 4px 8px; text-align: left; }
+  </style>
+</head>
+<body>
+  <h1>Books</h1>
+  <p id="message" role="status"></p>
+  <table>
+    <thead><tr><th>Title</th><th>Authors</th><th>Price (Rs.)</th></tr></thead>
+    <tbody></tbody>
+  </table>
+
+  <script>
+    async function showBooks() {
+      const response = await fetch('books.xml');
+      if (!response.ok) throw new Error(`Status ${response.status}`);
+      const text = await response.text();
+      const xml = new DOMParser().parseFromString(text, 'application/xml');
+      if (xml.querySelector('parsererror')) throw new Error('Not well-formed');
+
+      for (const book of xml.querySelectorAll('book')) {
+        const authors = [...book.querySelectorAll('author')].map((a) => a.textContent);
+        const row = document.querySelector('tbody').insertRow();
+        row.insertCell().textContent = book.querySelector('title').textContent;
+        row.insertCell().textContent = authors.join(', ');
+        row.insertCell().textContent = book.querySelector('price')?.textContent ?? 'not given';
+      }
+    }
+
+    showBooks().catch((error) => {
+      console.error(error);
+      document.querySelector('#message').textContent = 'The books could not be loaded.';
+    });
+  </script>
+</body>
+</html>

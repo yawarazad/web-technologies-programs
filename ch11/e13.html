@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Campus Events</title>
+  <style>
+    body { font-family: sans-serif; margin: 20px; }
+    #events { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .card { border: 1px solid black; border-radius: 6px; padding: 0 12px; }
+  </style>
+</head>
+<body>
+  <header><h1>Campus Events</h1></header>
+  <main>
+    <label for="search">Search events:</label>
+    <input type="search" id="search">
+    <p id="summary" role="status"></p>
+    <div id="events"></div>
+  </main>
+
+  <script>
+    const events = [
+      { id: 1, title: 'Web Design Workshop', venue: 'Lab 2',
+        capacity: 3, registered: 2 },
+      { id: 2, title: 'Annual Day', venue: 'Main Ground',
+        capacity: null, registered: 1 },
+      { id: 3, title: 'Chess Tournament', venue: 'Common Room',
+        capacity: 2, registered: 2 },
+      { id: 4, title: 'Guest Lecture', venue: 'Seminar Hall',
+        capacity: 0, registered: 0 }
+    ];
+    const container = document.querySelector('#events');
+    const summary = document.querySelector('#summary');
+    const searchBox = document.querySelector('#search');
+
+    function seatsText(event) {
+      if (event.capacity === null) return 'No limit on seats';
+      if (event.capacity === 0) return 'No seats offered';
+      const left = event.capacity - event.registered;
+      return left === 0 ? 'Full' : 'Seats left: ' + left;
+    }
+
+    function makeCard(event) {
+      const card = document.createElement('article');
+      const title = document.createElement('h2');
+      const venue = document.createElement('p');
+      const seats = document.createElement('p');
+      card.className = 'card';
+      title.textContent = event.title;
+      venue.textContent = event.venue;
+      seats.textContent = seatsText(event);
+      card.append(title, venue, seats);
+      return card;
+    }
+
+    function showEvents(list) {
+      container.replaceChildren(...list.map(makeCard));
+      summary.textContent = list.length === 0
+        ? 'No events found' : 'Events shown: ' + list.length;
+    }
+
+    searchBox.addEventListener('input', () => {
+      const word = searchBox.value.trim().toLowerCase();
+      showEvents(events.filter((e) => e.title.toLowerCase().includes(word)));
+    });
+
+    showEvents(events);
+  </script>
+</body>
+</html>

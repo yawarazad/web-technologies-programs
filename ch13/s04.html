@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Results</title>
+</head>
+<body>
+  <h1>Results</h1>
+  <ul id="results"></ul>
+
+  <script>
+    async function loadJSON(url) {
+      const response = await fetch(url);
+      if (!response.ok) throw new Error(`${url}: status ${response.status}`);
+      return response.json();
+    }
+
+    async function showResults(departments) {
+      const requests = departments.map((d) => loadJSON(`results-${d}.json`));
+      const results = await Promise.allSettled(requests);
+
+      results.forEach((result, i) => {
+        const li = document.createElement('li');
+        li.textContent = result.status === 'fulfilled'
+          ? `${departments[i]}: ${result.value.passed} passed`
+          : `${departments[i]}: not available`;
+        document.querySelector('#results').append(li);
+      });
+    }
+    showResults(['CS', 'IT', 'ME']);
+  </script>
+</body>
+</html>

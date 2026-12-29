@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Notice</title>
+</head>
+<body>
+  <h1>Library</h1>
+  <button type="button" id="load">Show the notice</button>
+  <p id="notice" role="status"></p>
+
+  <script>
+    const notice = document.querySelector('#notice');
+
+    document.querySelector('#load').addEventListener('click', () => {
+      const request = new XMLHttpRequest();
+      request.open('GET', 'notice.txt');
+      request.addEventListener('load', () => {
+        notice.textContent = request.status === 200
+          ? request.responseText
+          : `Error ${request.status}`;
+      });
+      request.addEventListener('error', () => {
+        notice.textContent = 'The server cannot be reached.';
+      });
+      request.send();
+    });
+  </script>
+</body>
+</html>
