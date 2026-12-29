@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quiz</title>
+</head>
+<body>
+  <h1>Quiz</h1>
+  <p id="question"></p>
+  <div id="options"></div>
+  <p id="result" role="status"></p>
+
+  <script>
+    const quiz = [
+      { q: 'Which method selects by id?', options: ['getElementById', 'getId'], answer: 0 },
+      { q: 'Which phase comes last?', options: ['Capturing', 'Bubbling'], answer: 1 }
+    ];
+    const question = document.querySelector('#question');
+    const options = document.querySelector('#options');
+    let number = 0;
+    let score = 0;
+
+    function show() {
+      if (number === quiz.length) {
+        question.textContent = 'Finished';
+        options.replaceChildren();
+        document.querySelector('#result').textContent = 'Score: ' + score + ' of ' + quiz.length;
+        return;
+      }
+      question.textContent = quiz[number].q;
+      options.replaceChildren(...quiz[number].options.map((text, k) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.dataset.option = k;
+        button.textContent = text;
+        return button;
+      }));
+    }
+
+    options.addEventListener('click', (event) => {
+      if (event.target.tagName !== 'BUTTON') return;
+      if (Number(event.target.dataset.option) === quiz[number].answer) score++;
+      number++;
+      show();
+    });
+    show();
+  </script>
+</body>
+</html>

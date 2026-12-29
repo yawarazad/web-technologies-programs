@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Shopping list</title></head>
+<body>
+<form id="form">
+  <label>Item <input id="item" required></label>
+  <label>Price <input id="price" type="number" min="1" required></label>
+  <label>Quantity <input id="quantity" type="number" min="1" value="1" required></label>
+  <button>Add</button>
+</form>
+<ul id="list"></ul>
+<p>Total: Rs. <output id="total">0</output></p>
+<script>
+const field = (id) => document.getElementById(id);
+let items = [];
+
+function display() {
+  field('list').replaceChildren(...items.map((item, i) => {
+    const li = document.createElement('li');
+    const button = document.createElement('button');
+    li.textContent = `${item.name}: ${item.quantity} × ${item.price} `;
+    button.textContent = 'Delete';
+    button.dataset.index = i;
+    li.append(button);
+    return li;
+  }));
+  field('total').textContent = items.reduce((sum, item) => sum + item.price * item.quantity, 0);
+}
+
+field('form').addEventListener('submit', (event) => {
+  event.preventDefault();
+  items.push({ name: field('item').value, price: Number(field('price').value),
+    quantity: Number(field('quantity').value) });
+  event.target.reset();
+  display();
+});
+
+field('list').addEventListener('click', (event) => {        // event delegation
+  if (event.target.matches('button')) {
+    items.splice(Number(event.target.dataset.index), 1);
+    display();
+  }
+});
+</script>
+</body>
+</html>

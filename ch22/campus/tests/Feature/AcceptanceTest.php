@@ -66,6 +66,16 @@ class AcceptanceTest extends TestCase
         $this->assertDatabaseCount('registrations', 6);
     }
 
+    public function test_registration_ends_when_the_event_begins(): void
+    {
+        $start = $this->event('Annual Day')->starts_at;
+        $this->travelTo($start->copy()->subSecond());
+        $this->register('neha', 'Annual Day')->assertRedirect();
+        $this->travelTo($start);
+        $this->register('ravi', 'Annual Day')->assertConflict()
+            ->assertSee('The event has already begun.');
+    }
+
     public function test_a_student_sees_only_their_registrations(): void
     {
         $this->actingAs($this->user('asha'));

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>More items</title>
+</head>
+<body>
+  <h1>Items</h1>
+  <ol id="list"></ol>
+  <button type="button" id="more">More</button>
+
+  <script>
+    const all = fetch('items.json').then((r) => {
+      if (!r.ok) throw new Error(`Status ${r.status}`);
+      return r.json();
+    });
+    const list = document.querySelector('#list');
+    const more = document.querySelector('#more');
+
+    async function next() {
+      more.disabled = true;
+      const items = await all;
+      const from = list.children.length;
+      for (const text of items.slice(from, from + 10)) {
+        const li = document.createElement('li');
+        li.textContent = text;
+        list.append(li);
+      }
+      more.disabled = false;
+      more.hidden = list.children.length === items.length;
+    }
+    const start = () => next().catch(() => { more.textContent = 'The items could not be loaded'; });
+    more.addEventListener('click', start);
+    start();
+  </script>
+</body>
+</html>

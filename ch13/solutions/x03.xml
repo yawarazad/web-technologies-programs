@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE students [
+  <!ELEMENT students (student*)>
+  <!ELEMENT student (name, marks?)>
+  <!ELEMENT name (#PCDATA)>
+  <!ELEMENT marks (#PCDATA)>
+  <!ATTLIST student roll_no ID #REQUIRED hostel (yes | no) "no">
+]>
+<students>
+  <student roll_no="CS-101" hostel="yes"><name>Asha Verma</name><marks>78</marks></student>
+  <student roll_no="CS-102"><name>Imran Khan</name><marks>91</marks></student>
+  <student roll_no="IT-101" hostel="yes"><name>Neha Gupta</name></student>
+</students>

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pictures</title>
+  <script src="../examples/lib/jquery.min.js"></script>
+</head>
+<body>
+  <h1>Pictures</h1>
+  <button type="button" id="picture" aria-label="Next picture">Picture 1</button>
+
+  <script>
+    let n = 1;
+    $('#picture').on('click', function () {
+      $(this).stop(true, true).fadeOut(200, () => {
+        n = n % 3 + 1;                            // 1, 2, 3, 1, ...
+        $(this).text('Picture ' + n).fadeIn(200);
+      });
+    });
+  </script>
+</body>
+</html>

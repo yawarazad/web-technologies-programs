@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chess board</title>
+  <style>
+    .board { display: grid; grid-template-columns: repeat(8, 40px); width: 320px; border: 2px solid black; }
+    .board div { height: 40px; background-color: white; }
+    .board div:nth-child(16n+2), .board div:nth-child(16n+4), .board div:nth-child(16n+6), .board div:nth-child(16n+8),
+    .board div:nth-child(16n+9), .board div:nth-child(16n+11), .board div:nth-child(16n+13), .board div:nth-child(16n+15) { background-color: gray; }
+  </style>
+</head>
+<body>
+  <div class="board">
+  <div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+  <div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+  <div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+  <div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+  <div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+  <div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+  <div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+  <div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+  </div>
+</body>
+</html>

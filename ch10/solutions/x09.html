@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Digital clock</title>
+</head>
+<body>
+  <h1>Clock</h1>
+  <p id="clock"></p>
+
+  <script>
+    const two = (n) => String(n).padStart(2, '0');
+    function show() {
+      const now = new Date();
+      document.getElementById('clock').textContent =
+        [now.getHours(), now.getMinutes(), now.getSeconds()].map(two).join(':');
+    }
+    show();
+    setInterval(show, 1000);
+  </script>
+</body>
+</html>

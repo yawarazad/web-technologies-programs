@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Email twice</title>
+</head>
+<body>
+  <form action="show.html">
+    <p><label>Email: <input type="email" id="a" name="email" required></label></p>
+    <p><label>Repeat the email: <input type="email" id="b" required></label></p>
+    <button>Send</button>
+  </form>
+
+  <script>
+    const a = document.querySelector('#a');
+    const b = document.querySelector('#b');
+    const compare = () => b.setCustomValidity(a.value === b.value ? '' : 'The addresses are different');
+    a.addEventListener('input', compare);
+    b.addEventListener('input', compare);
+  </script>
+</body>
+</html>

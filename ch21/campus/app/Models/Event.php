@@ -41,7 +41,7 @@ class Event extends Model
     public function problem(): ?string               // why nobody can register
     {
         return match (true) {
-            $this->starts_at->isPast() => 'The event has already begun',
+            $this->starts_at->lessThanOrEqualTo(now()) => 'The event has already begun',
             $this->status === Status::Closed,
             $this->capacity !== null && $this->students_count >= $this->capacity
                 => $this->seatsText(),

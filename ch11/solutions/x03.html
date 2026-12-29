@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Select all</title>
+</head>
+<body>
+  <p><label><input type="checkbox" id="all"> Select all</label></p>
+  <ul id="list">
+    <li><label><input type="checkbox"> Networks</label></li>
+    <li><label><input type="checkbox"> Databases</label></li>
+    <li><label><input type="checkbox"> Compilers</label></li>
+  </ul>
+
+  <script>
+    const all = document.querySelector('#all');
+    const boxes = document.querySelectorAll('#list input');
+
+    all.addEventListener('change', () => {
+      for (const box of boxes) box.checked = all.checked;
+    });
+    document.querySelector('#list').addEventListener('change', () => {
+      all.checked = [...boxes].every((box) => box.checked);
+    });
+  </script>
+</body>
+</html>

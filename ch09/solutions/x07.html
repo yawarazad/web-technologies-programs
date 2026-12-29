@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guess the number</title>
+</head>
+<body>
+  <h1>Guess the Number</h1>
+  <p id="answer"></p>
+
+  <script>
+    const secret = Math.floor(Math.random() * 100) + 1;
+    let message = 'A number from 1 to 100:';
+    let tries = 0;
+    let guess;
+
+    do {
+      const typed = prompt(message);
+      if (typed === null) break;                 // Cancel ends the game
+      guess = Number(typed);
+      tries++;
+      if (guess < secret) message = guess + ' is too small.';
+      else if (guess > secret) message = guess + ' is too large.';
+      else if (guess !== secret) message = 'Enter a number.';
+    } while (guess !== secret);
+
+    document.getElementById('answer').textContent =
+      guess === secret ? 'Correct after ' + tries + ' tries.' : 'The number was ' + secret + '.';
+  </script>
+</body>
+</html>

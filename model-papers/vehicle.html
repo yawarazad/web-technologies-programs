@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Parking pass</title></head>
+<body>
+<form id="form" action="pass.php" method="post" novalidate>
+  <p><label>Vehicle number <input id="vehicle" name="vehicle"></label>
+    <span id="vehicle-error"></span></p>
+  <p><label>PIN code <input id="pin" name="pin"></label> <span id="pin-error"></span></p>
+  <p><button>Apply</button></p>
+</form>
+<script>
+const rules = {
+  vehicle: [/^[A-Z]{2}\d{2}[A-Z]{1,2}\d{4}$/, 'Example: JK02AB1234'],
+  pin: [/^[1-9]\d{5}$/, 'Enter 6 digits; the first is not 0.'],
+};
+document.getElementById('form').addEventListener('submit', (event) => {
+  let correct = true;
+  for (const [id, [pattern, message]] of Object.entries(rules)) {
+    const input = document.getElementById(id);
+    const value = input.value.replaceAll(' ', '').toUpperCase();
+    const valid = pattern.test(value);
+    document.getElementById(id + '-error').textContent = valid ? '' : message;
+    input.value = value;
+    correct = correct && valid;
+  }
+  if (!correct) event.preventDefault();
+});
+</script>
+</body>
+</html>

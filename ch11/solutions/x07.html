@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sort a table</title>
+</head>
+<body>
+  <table>
+    <thead><tr><th><button type="button" id="sort">Marks</button></th><th>Name</th></tr></thead>
+    <tbody id="rows">
+      <tr><td>72</td><td>Asha</td></tr>
+      <tr><td>9</td><td>Imran</td></tr>
+      <tr><td>100</td><td>Neha</td></tr>
+    </tbody>
+  </table>
+
+  <script>
+    const rows = document.querySelector('#rows');
+
+    document.querySelector('#sort').addEventListener('click', () => {
+      const sorted = [...rows.rows].sort((a, b) =>
+        Number(b.cells[0].textContent) - Number(a.cells[0].textContent));
+      rows.append(...sorted);                      // moves the existing rows
+    });
+  </script>
+</body>
+</html>

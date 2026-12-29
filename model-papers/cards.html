@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Products</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: sans-serif; margin: 16px; }
+  .products { display: grid; grid-template-columns: 1fr; gap: 16px; }
+  .card { border: 1px solid #556; border-radius: 6px; padding: 12px; }
+  .card h2 { margin: 0 0 8px; font-size: 1.1rem; }
+  @media (min-width: 500px) { .products { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 900px) { .products { grid-template-columns: repeat(4, 1fr); } }
+</style>
+</head>
+<body>
+<h1>Products</h1>
+<div class="products">
+  <section class="card"><h2>Keyboard</h2><p>Rs. 700</p></section>
+  <section class="card"><h2>Mouse</h2><p>Rs. 350</p></section>
+  <section class="card"><h2>Webcam</h2><p>Rs. 1,200</p></section>
+  <section class="card"><h2>Headset</h2><p>Rs. 900</p></section>
+</div>
+</body>
+</html>

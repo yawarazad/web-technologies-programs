@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Notices</title>
+</head>
+<body>
+  <h1>Notices</h1>
+  <p id="new" role="status">No new notices</p>
+
+  <script>
+    let known = null;
+    async function ask() {
+      if (document.hidden) return;
+      try {
+        const response = await fetch('items.json', { cache: 'no-store' });
+        if (!response.ok) return;
+        const notices = await response.json();
+        known ??= notices.length;
+        const count = notices.length - known;
+        document.querySelector('#new').textContent =
+          count > 0 ? `${count} new notice(s)` : 'No new notices';
+      } catch (error) {
+        console.error(error);          // the next request follows after 30 seconds
+      }
+    }
+    ask();
+    setInterval(ask, 30000);
+  </script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Greeting</title>
+</head>
+<body>
+  <label for="name">Your name:</label>
+  <input id="name">
+  <button type="button" id="greet">Greet</button>
+  <p id="message"></p>
+
+  <script>
+    document.querySelector('#greet').addEventListener('click', () => {
+      const name = document.querySelector('#name').value.trim();
+      document.querySelector('#message').textContent =
+        name === '' ? 'Please type your name.' : 'Hello, ' + name + '!';
+    });
+  </script>
+</body>
+</html>

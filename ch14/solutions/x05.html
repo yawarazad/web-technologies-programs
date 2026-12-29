@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shopping list</title>
+  <script src="../examples/lib/vue.global.prod.js"></script>
+</head>
+<body>
+  <h1>Shopping List</h1>
+  <div id="app">
+    <form @submit.prevent="add">
+      <label>Name: <input v-model.trim="name" required></label>
+      <label>Price: <input type="number" min="0" step="0.01" v-model.number="price" required></label>
+      <label>Quantity: <input type="number" min="1" v-model.number="quantity" required></label>
+      <button>Add</button>
+    </form>
+    <ul>
+      <li v-for="i in items" :key="i.id">{{ i.name }}: {{ i.quantity }} × {{ i.price }}
+        <button type="button" @click="items = items.filter((x) => x.id !== i.id)">Delete</button></li>
+    </ul>
+    <p>Total: Rs. {{ total.toFixed(2) }}</p>
+  </div>
+
+  <script>
+    const { createApp, ref, computed } = Vue;
+    createApp({
+      setup() {
+        let last = 0;
+        const name = ref(''), price = ref(''), quantity = ref(1), items = ref([]);
+        const total = computed(() => items.value.reduce((s, i) => s + i.price * i.quantity, 0));
+        function add() {
+          if (name.value === '') return;
+          items.value.push({ id: ++last, name: name.value, price: price.value, quantity: quantity.value });
+          name.value = ''; price.value = ''; quantity.value = 1;
+        }
+        return { name, price, quantity, items, total, add };
+      },
+    }).mount('#app');
+  </script>
+</body>
+</html>

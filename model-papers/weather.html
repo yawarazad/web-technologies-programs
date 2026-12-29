@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Temperatures</title></head>
+<body>
+<h1>Temperatures</h1>
+<ul id="cities"></ul>
+<p id="result" role="status">Loading</p>
+<script>
+async function load() {
+  const result = document.getElementById('result');
+  try {
+    const response = await fetch('weather.json');
+    if (!response.ok) throw new Error('Status ' + response.status);
+    const data = await response.json();
+    for (const { city, temperature } of data) {
+      const li = document.createElement('li');
+      li.textContent = `${city}: ${temperature} °C`;
+      document.getElementById('cities').append(li);
+    }
+    const values = data.map((row) => row.temperature);
+    const average = values.reduce((sum, x) => sum + x, 0) / values.length;
+    result.textContent = `Highest ${Math.max(...values)} °C, average ${average.toFixed(1)} °C`;
+  } catch (error) {
+    result.textContent = 'The temperatures cannot be loaded.';
+  }
+}
+load();
+</script>
+</body>
+</html>

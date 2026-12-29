@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hostel application</title>
+</head>
+<body>
+<h1>Hostel Application</h1>
+<form action="hostel.php" method="post">
+  <p><label>Name <input name="name" required maxlength="60"></label></p>
+  <p><label>Mobile <input type="tel" name="mobile" required pattern="[6-9][0-9]{9}"
+    title="10 digits beginning with 6 to 9"></label></p>
+  <p><label>Date of joining <input type="date" name="joining" required></label></p>
+  <p><label>Year
+    <select name="year" required>
+      <option value="">Select</option>
+      <option>First</option><option>Second</option><option>Third</option>
+    </select></label></p>
+  <fieldset>
+    <legend>Room</legend>
+    <label><input type="radio" name="room" value="single" required> Single</label>
+    <label><input type="radio" name="room" value="shared"> Shared</label>
+  </fieldset>
+  <p><label><input type="checkbox" name="mess" value="yes"> Meals in the mess</label></p>
+  <p><label>Address<br><textarea name="address" rows="3" cols="40" required></textarea></label></p>
+  <p><button>Apply</button></p>
+</form>
+</body>
+</html>

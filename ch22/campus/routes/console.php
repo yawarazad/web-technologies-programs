@@ -13,8 +13,8 @@ use Illuminate\Validation\Rules\Password;
 Artisan::command('user:password {email}', function (string $email) {
     $user = User::where('email', $email)->firstOrFail();
     $password = $this->secret('New password');
-    if (Validator::make(['p' => $password], ['p' => Password::min(12)])->fails()) {
-        $this->error('At least 12 characters are needed.');
+    if (Validator::make(['p' => $password], ['p' => Password::min(15)])->fails()) {
+        $this->error('At least 15 characters are needed.');
         return 1;
     }
     $user->update(['password' => $password]);

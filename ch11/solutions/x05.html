@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stopwatch</title>
+</head>
+<body>
+  <p id="time">0.0</p>
+  <button type="button" id="start">Start</button>
+  <button type="button" id="stop">Stop</button>
+  <button type="button" id="reset">Reset</button>
+
+  <script>
+    const time = document.querySelector('#time');
+    let elapsed = 0;           // milliseconds before the present run
+    let startedAt = 0;
+    let id = null;             // null while the watch is stopped
+
+    function total() {
+      return id === null ? elapsed : elapsed + Date.now() - startedAt;
+    }
+    function show() {
+      time.textContent = (total() / 1000).toFixed(1);
+    }
+    document.querySelector('#start').addEventListener('click', () => {
+      if (id !== null) return;                     // already running
+      startedAt = Date.now();
+      id = setInterval(show, 100);
+    });
+    document.querySelector('#stop').addEventListener('click', () => {
+      elapsed = total();
+      clearInterval(id);
+      id = null;
+      show();
+    });
+    document.querySelector('#reset').addEventListener('click', () => {
+      elapsed = 0;
+      startedAt = Date.now();
+      show();
+    });
+  </script>
+</body>
+</html>
